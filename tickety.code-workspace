@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "backend · Laravel",
+      "path": "backend"
+    },
+    {
+      "name": "frontend · React",
+      "path": "frontend"
+    },
+    {
+      "name": "raíz",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "files.exclude": {
+      "backend": true,
+      "frontend": true
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "biomejs.biome",
+      "open-southeners.laravel-pint",
+      "laravel.vscode-laravel",
+      "bmewburn.vscode-intelephense-client",
+      "bradlc.vscode-tailwindcss",
+      "editorconfig.editorconfig",
+      "usernamehw.errorlens"
+    ],
+    "unwantedRecommendations": [
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint"
+    ]
+  }
+}

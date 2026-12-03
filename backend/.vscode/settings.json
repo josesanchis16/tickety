@@ -1,0 +1,10 @@
+{
+  "[php]": {
+    "editor.defaultFormatter": "open-southeners.laravel-pint"
+  },
+  "laravel-pint.enable": true,
+  "laravel-pint.runInDocker": true,
+  "laravel-pint.dockerExecutablePath": "docker",
+  "laravel-pint.dockerContainerName": "tickety-api",
+  "laravel-pint.dockerContainerRootPath": "/var/www/html"
+}
