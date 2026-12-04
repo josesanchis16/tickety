@@ -35,6 +35,28 @@ services:
       - "127.0.0.1:8025:8025"
       - "127.0.0.1:1025:1025"
 
+  app:
+    build: ./docker
+    environment:
+      SERVER_NAME: ":80"
+      DB_HOST: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-tickety}
+      REDIS_HOST: redis
+      MAIL_HOST: mailpit
+    ports:
+      - "127.0.0.1:8000:80"
+    volumes:
+      - ./backend:/app
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
 volumes:
   postgres-data:
   redis-data:
+  caddy-data:
+  caddy-config:
