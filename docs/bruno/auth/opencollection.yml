@@ -18,10 +18,19 @@ request:
   headers:
     - name: Accept
       value: application/json
-    - name: Origin
-      value: "{{baseUrl}}"
     - name: X-XSRF-TOKEN
       value: "{{xsrfToken}}"
+    - name: Origin
+      value: "{{baseUrl}}"
+  scripts:
+    - type: after-response
+      code: |-
+        const raw = res.getHeader('set-cookie');
+        const text = Array.isArray(raw) ? raw.join(';') : String(raw || '');
+        const match = text.match(/XSRF-TOKEN=([^;]+)/);
+        if (match) {
+          bru.setEnvVar('xsrfToken', decodeURIComponent(match[1]));
+        }
 bundled: false
 extensions:
   bruno:
