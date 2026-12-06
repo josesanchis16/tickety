@@ -1,0 +1,34 @@
+opencollection: 1.0.0
+
+info:
+  name: auth
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Origin
+      value: "{{baseUrl}}"
+    - name: X-XSRF-TOKEN
+      value: "{{xsrfToken}}"
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    presets:
+      request:
+        type: http
+        url: "{{baseUrl}}"

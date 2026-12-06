@@ -1,0 +1,14 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: http://localhost:8000
+  - name: email
+    value: jose@example.com
+  - secret: true
+    name: password
+  - name: xsrfToken
+    value: eyJpdiI6ImhiREJQNVRKNjF2Q2RuL2VweGdIV1E9PSIsInZhbHVlIjoiaHVvQUFBMmZTakEvQzVtL2VBUmFMUVFrOFhQUHVtWEI0T0xIRHpFc0IxVUFGUzdzSGY4b3RZV3M0Zmt4bEJNQ0RxTXdEd3FhSDNRYUZzNXpaWDJSYjJlcFc0MHgrbTYzYVlFODB6R1p6eXlxUXA3aTlOVExXbHhZS2tnWnVJOVgiLCJtYWMiOiJhNTIzZTM0Zjk0ODc3MTMxYjU5NzU2OGY1NTEwMjdiNjgxNWNmZDJhYjEwODdmNzhkMjY1MzBmMmZhNGY2Yjc5IiwidGFnIjoiIn0=
+  - name: projectId
+    value: ""
+  - name: taskId
+    value: ""

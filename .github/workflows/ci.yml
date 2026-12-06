@@ -27,7 +27,7 @@ jobs:
           docker compose exec -T app php artisan migrate --force
 
       - name: Check the app responds
-        run: curl --fail -sS http://localhost:8000
+        run: curl --fail -sS http://localhost:8000/up
 
       - name: Show logs on failure
         if: failure()
