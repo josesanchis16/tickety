@@ -58,11 +58,12 @@ services:
   frontend:
     image: oven/bun
     working_dir: /app
-    command: bun run dev --host
+    command: sh -c "bun install && bun run dev --host"
     ports:
       - "127.0.0.1:5173:5173"
     volumes:
       - ./frontend:/app
+      - /app/node_modules
 
 
 volumes:
