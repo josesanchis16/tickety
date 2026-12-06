@@ -55,6 +55,16 @@ services:
       redis:
         condition: service_healthy
 
+  frontend:
+    image: oven/bun
+    working_dir: /app
+    command: bun run dev --host
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend:/app
+
+
 volumes:
   postgres-data:
   redis-data:
