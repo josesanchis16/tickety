@@ -3,11 +3,11 @@ variables:
   - name: baseUrl
     value: http://localhost:8000
   - name: email
-    value: jose@example.com
+    value: jose1@example.com
   - secret: true
     name: password
   - name: xsrfToken
-    value: eyJpdiI6ImlncG4vNUVtaVkyNUVRMjhZYnlBMlE9PSIsInZhbHVlIjoiR3ozK25EZ3hkN0J5c0FGZmtCc3R2TVg3ak9nODh1NTVxaHhwZktPbUEyUlk1SG5WMlJaYTZ0YzFoUmFleFQ2b2ZsMVRtbk4vSUl0TUFTeXlNdm5OcElQM1JzWmFSMGxudVU0MG5DTVRGUHdwRi9QOFdNdGpCd2ErTDdxVGNmRnUiLCJtYWMiOiJiN2IwMTdiMDUwZTdjOGI4ODMyZjUwM2ZkZDlkYWVhMjExYmU1OTFjMTJjMmFkY2JjODk0Y2E2NzU2YmE5MTQyIiwidGFnIjoiIn0=
+    value: ""
   - name: projectId
     value: ""
   - name: taskId
