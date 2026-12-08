@@ -1,6 +1,6 @@
 <?php
 
-use Laravel\Fortify\Features;
+// use Laravel\Fortify\Features;
 
 return [
 
@@ -115,9 +115,9 @@ return [
     */
 
     'limiters' => [
-        'login' => 'login',
-        'two-factor' => 'two-factor',
-        'passkeys' => 'passkeys',
+        'login' => null,
+        'two-factor' => null,
+        'passkeys' => null,
     ],
 
     /*
