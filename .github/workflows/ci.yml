@@ -29,6 +29,18 @@ jobs:
       - name: Check the app responds
         run: curl --fail -sS http://localhost:8000/up
 
+      - name: Run backend tests
+        run: docker compose exec -T app composer test
+
+      - name: Run Pint tests
+        run: docker compose exec -T app vendor/bin/pint --test
+
+      - name: Run Biome tests
+        run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bunx biome ci"
+
+      - name: Run Biome Build
+        run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bun run build"
+
       - name: Show logs on failure
         if: failure()
         run: docker compose logs
