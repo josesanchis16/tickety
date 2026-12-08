@@ -1,0 +1,88 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Tickety is a time-tracking app in an early stage: `backend/` is a Laravel 13 API and `frontend/` is a React 19 + TypeScript + Vite SPA (only a placeholder screen so far). Architecture decisions live in `docs/adr/`, written in Spanish.
+
+## Commands
+
+Everything runs in Docker Compose. From the repo root:
+
+```sh
+make dev        # start the stack
+make install    # composer install + bun install, inside containers
+make logs
+make shell      # bash in the PHP container
+make down
+```
+
+The app is at http://localhost:8000 (Mailpit at :8025, Postgres at :5432).
+
+First-time setup, after `make dev` and `make install`:
+
+```sh
+cp backend/.env.example backend/.env
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate
+```
+
+Backend:
+
+```sh
+docker compose exec app composer test
+docker compose exec app php artisan test tests/Feature/ExampleTest.php
+docker compose exec app php artisan test --filter=test_name
+docker compose exec app vendor/bin/pint            # format; add --test to only check
+docker compose exec app php artisan route:list     # includes the routes Fortify registers
+```
+
+Frontend (Bun, not npm):
+
+```sh
+docker compose exec frontend bun run build         # type-check and build
+docker compose exec frontend bunx biome check      # lint and format check; --write to fix
+```
+
+CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci` and the frontend build.
+
+`backend/package.json`, `vite.config.js` and `resources/` are Laravel skeleton leftovers; the UI belongs in `frontend/`.
+
+## Code conventions
+
+Full rationale in `docs/adr/0003-convenciones-de-codigo.md`. `scripts/check-line-limit.sh` enforces the line limit in CI and in a Claude Code hook.
+
+- Frontend files have a hard limit of 200 lines (aim for 150). The backend has no limit.
+- Before creating a view or component, look for one to reuse. Generic components go in `components/ui/`, domain ones in `features/<domain>/`. Define design tokens once.
+- Backend layers: thin controllers; Form Requests for validation and authorization; one Action per use case; Services only for logic shared by several Actions or for external integrations; Policies for permissions; API Resources for output. No repository layer over Eloquent.
+
+## Architecture
+
+### Single origin (ADR 0001)
+
+Caddy in the `app` container (FrankenPHP) is the only entry point. `docker/Caddyfile` sends `/api`, `/api/*`, `/sanctum/*` and `/up` to Laravel and **everything else to the Vite dev server**. So there is no CORS, and a backend route outside those paths is unreachable from the browser. The Caddyfile is copied into the image, so changes need `docker compose build app`.
+
+### Authentication
+
+Session cookies only; no tokens are stored in the browser. The client fetches `/sanctum/csrf-cookie`, then sends the `XSRF-TOKEN` value back in the `X-XSRF-TOKEN` header.
+
+- **Fortify** provides login and logout under `/api/auth` (`prefix` in `config/fortify.php`), with the `web` middleware and `views` disabled. These routes are not in `routes/`. Other Fortify features (registration, password reset, 2FA, passkeys) are commented out in the config, although their actions and migrations already exist.
+- **Sanctum** protects the app's own routes with `auth:sanctum`. `statefulApi()` in `bootstrap/app.php` applies the session only when the request's `Origin` or `Referer` matches `config/sanctum.php`'s stateful domains, so non-browser clients must send one.
+- **Login throttling** is `app/Support/Auth/ProgressiveLoginRateLimiter`, bound over Fortify's `LoginRateLimiter` in `FortifyServiceProvider`: after 5 failures the lockout escalates from 1 minute to 1 hour. It only applies while `fortify.limiters.login` is `null`.
+
+### Routes
+
+`routes/api.php` only `require`s one file per domain from `routes/api/`.
+
+### One running timer per user (ADR 0002, not implemented yet)
+
+Enforce it with a PostgreSQL partial unique index on `user_id` for rows with no end time, not with an application-level check. The backend catches the violation and returns 409.
+
+### Database in tests
+
+Development uses PostgreSQL, but `phpunit.xml` runs tests on in-memory SQLite. Tests of PostgreSQL-specific behavior, such as the constraint above, do not prove anything about production unless they run against Postgres.
+
+## API requests
+
+`docs/bruno/` holds a Bruno collection for calling the API by hand.
