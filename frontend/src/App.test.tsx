@@ -18,6 +18,9 @@ function fakeApi({ signedIn = false, loginStatus = 200 } = {}) {
 			return json({}, loginStatus);
 		}
 		if (url === "/api/auth/logout") signedIn = false;
+		if (url.startsWith("/api/v1/projects")) {
+			return json({ data: [], meta: { current_page: 1, last_page: 1 } });
+		}
 		return new Response(null, { status: 204 });
 	});
 }
@@ -43,7 +46,7 @@ test("signs in and out", async () => {
 	render(<App />);
 
 	await submitCredentials();
-	expect(await screen.findByText("Hello, Ada.")).toBeDefined();
+	expect(await screen.findByText("Ada")).toBeDefined();
 
 	fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
 	expect(await screen.findByLabelText("Email")).toBeDefined();
@@ -53,7 +56,7 @@ test("keeps an existing session", async () => {
 	fakeApi({ signedIn: true });
 	render(<App />);
 
-	expect(await screen.findByText("Hello, Ada.")).toBeDefined();
+	expect(await screen.findByText("Ada")).toBeDefined();
 });
 
 test.each([

@@ -1,15 +1,18 @@
 import type { ComponentProps } from "react";
+import { controlClass, Field, type FieldProps } from "./Field";
 
-type Props = ComponentProps<"input"> & { label: string };
-
-export function TextField({ label, ...input }: Props) {
+export function TextField({
+	label,
+	error,
+	...input
+}: ComponentProps<"input"> & FieldProps) {
 	return (
-		<label className="flex flex-col gap-1.5 text-sm font-medium">
-			{label}
+		<Field label={label} error={error}>
 			<input
 				{...input}
-				className="h-11 rounded-lg border border-slate px-3 text-base font-normal"
+				aria-invalid={Boolean(error)}
+				className={`h-11 ${controlClass}`}
 			/>
-		</label>
+		</Field>
 	);
 }

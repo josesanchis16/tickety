@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Tickety is a time-tracking app in an early stage: `backend/` is a Laravel 13 API and `frontend/` is a React 19 + TypeScript + Vite SPA (only sign-in and a placeholder start page so far). Architecture decisions live in `docs/adr/`, written in Spanish.
+Tickety is a time-tracking app in an early stage: `backend/` is a Laravel 13 API and `frontend/` is a React 19 + TypeScript + Vite SPA (sign-in, the admin layout and the project screens so far). Architecture decisions live in `docs/adr/`, written in Spanish.
 
 ## Commands
 
@@ -50,6 +50,7 @@ Full rationale in `docs/adr/0003-convenciones-de-codigo.md`. `scripts/check-line
 
 - Frontend files have a hard limit of 200 lines (aim for 150). The backend has no limit.
 - Before creating a view or component, look for one to reuse. Generic components go in `components/ui/`, domain ones in `features/<domain>/`. Define design tokens once (`frontend/src/styles/index.css`).
+- Every screen has breadcrumbs (`PageHeader`). Secondary screens also set `backTo` and call `useDirtyForm`; `AdminLayout` asks before unsaved changes are lost.
 - UI text is never hard-coded: add the key to both `frontend/src/i18n/locales/en` and `es`.
 - Backend layers: thin controllers; Form Requests for validation and authorization; one Action per use case; Services only for logic shared by several Actions or for external integrations; Policies for permissions; API Resources for output. No repository layer over Eloquent.
 

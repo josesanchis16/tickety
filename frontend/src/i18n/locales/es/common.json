@@ -10,8 +10,49 @@
 		"locked": "Demasiados intentos. Espera un rato y vuelve a probar.",
 		"error": "Algo ha fallado. Recarga la página y vuelve a probar."
 	},
-	"home": {
-		"greeting": "Hola, {{name}}.",
-		"status": "Tickety está en desarrollo."
+	"layout": {
+		"main": "Principal",
+		"breadcrumb": "Migas de pan",
+		"back": "Atrás",
+		"unsaved": "Tienes cambios sin guardar. ¿Salir y perderlos?",
+		"notFound": "Página no encontrada"
+	},
+	"projects": {
+		"title": "Proyectos",
+		"new": "Nuevo proyecto",
+		"edit": "Editar proyecto",
+		"empty": "Todavía no hay proyectos.",
+		"save": "Guardar",
+		"delete": "Borrar proyecto",
+		"confirmDelete": "¿Borrar este proyecto? No se puede deshacer.",
+		"pagination": "Paginación",
+		"previous": "Anterior",
+		"next": "Siguiente",
+		"page": "Página {{page}} de {{last}}",
+		"forbidden": "Solo los administradores pueden gestionar proyectos.",
+		"missing": "Este proyecto no existe.",
+		"hasTasks": "Un proyecto con tareas no se puede borrar. Archívalo.",
+		"status": {
+			"active": "Activo",
+			"paused": "En pausa",
+			"archived": "Archivado"
+		},
+		"fields": {
+			"name": "Nombre",
+			"key": "Clave",
+			"description": "Descripción",
+			"color": "Color",
+			"starts_on": "Fecha de inicio",
+			"due_on": "Fecha de fin",
+			"client": "Cliente",
+			"status": "Estado",
+			"default_rate": "Tarifa por hora"
+		},
+		"invalid": {
+			"form": "Revisa los campos marcados.",
+			"value": "Este valor no es válido.",
+			"key": "De 2 a 6 letras y sin repetir en otro proyecto. No se puede cambiar cuando el proyecto ya tiene tareas.",
+			"due_on": "La fecha de fin no puede ser anterior a la de inicio."
+		}
 	}
 }

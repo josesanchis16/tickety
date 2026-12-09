@@ -8,6 +8,8 @@
 	--color-muted: #5b6074;
 	--color-surface: #f5f4f0;
 	--color-line: #e3e1da;
+	/* Active and hovered items on the dark sidebar. */
+	--color-ink-hover: #34384f;
 	/* Control borders: dark enough for the 3:1 contrast that WCAG asks for. */
 	--color-slate: #4a4f66;
 	--color-faint: #c9cbd6;

@@ -1,9 +1,12 @@
 export class ApiError extends Error {
 	status: number;
+	/** Names of the fields a 422 answer rejected. */
+	fields: string[];
 
-	constructor(status: number) {
+	constructor(status: number, fields: string[] = []) {
 		super(`API request failed with status ${status}`);
 		this.status = status;
+		this.fields = fields;
 	}
 }
 
@@ -27,7 +30,10 @@ export async function api(path: string, method = "GET", body?: object) {
 		},
 		body: body && JSON.stringify(body),
 	});
-	if (!response.ok) throw new ApiError(response.status);
+	if (!response.ok) {
+		const body = response.status === 422 ? await response.json() : undefined;
+		throw new ApiError(response.status, Object.keys(body?.errors ?? {}));
+	}
 
 	const isJson = response.headers.get("content-type")?.includes("json");
 	return isJson ? response.json() : undefined;
