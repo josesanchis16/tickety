@@ -47,6 +47,10 @@ make down    # stop (data is kept)
 
 Tests: `docker compose exec app composer test`.
 
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) and the [project board](https://github.com/users/josesanchis16/projects/1).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
