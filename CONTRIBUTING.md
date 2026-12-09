@@ -38,6 +38,17 @@ docker compose exec frontend bun run build
 3. Add or update tests, and add a line to [CHANGELOG.md](CHANGELOG.md) when users or operators will notice the change.
 4. Keep each pull request to one subject. They are squash merged.
 
+## Changes to the build and checks
+
+CI runs with the files of the pull request itself, so a change to them can alter what the checks verify. Reviewers look closely at any change to:
+
+- `.github/`
+- `scripts/`
+- `compose.yml`, `docker/` and `Makefile`
+- `composer.json` and `package.json`
+
+Keep such changes in their own pull request, or explain in the description why they are needed.
+
 ## Sign your commits
 
 Every commit needs a `Signed-off-by` line, which certifies that you have the right to submit the code under the project's license, as described in the [Developer Certificate of Origin](https://developercertificate.org/). Add it with:
