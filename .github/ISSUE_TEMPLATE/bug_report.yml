@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For security problems, do not open an issue. Follow SECURITY.md instead.
+  - type: textarea
+    attributes:
+      label: What happened
+      description: Include what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version or commit
+  - type: input
+    attributes:
+      label: Environment
+      description: Operating system, Docker version and browser.
+  - type: textarea
+    attributes:
+      label: Logs
+      description: Output of "make logs". Remove passwords and keys first.
+      render: shell

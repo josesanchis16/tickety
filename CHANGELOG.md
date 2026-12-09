@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project will follow [Semantic Versioning](https://semver.org/) from its first release.
+
+## [Unreleased]
+
+### Added
+
+- Session-based sign in and sign out through the API, with a progressive lockout after repeated failures.
+- `php artisan tickety:install` to create the workspace and the first administrator.
+- `make dev` to set up and start a development environment with demo accounts.
