@@ -18,6 +18,7 @@ Implement requirement `$ARGUMENTS`. Chat in Spanish; code and commits in English
    - `docker compose exec app vendor/bin/pint --test`
    - `docker compose exec frontend bunx biome ci`
    - `docker compose exec frontend bun run build`
+   - `docker compose exec frontend bun run test`
    - `./scripts/check-line-limit.sh`
 8. **Show the diff summary** and wait for the user's review.
 9. **Commit** with Conventional Commits, referencing the ID, signed off (`git commit -s`). No mention of Claude.

@@ -6,6 +6,9 @@ EXEC = docker compose exec -T app
 dev:
 	@test -f backend/.env || cp backend/.env.example backend/.env
 	docker compose up -d --build --wait
+	# The frontend installs its dependencies when it starts, so restart a running one.
+	docker compose restart frontend
+	docker compose up -d --wait frontend
 	$(EXEC) composer install --no-interaction
 	@grep -q '^APP_KEY=base64:' backend/.env || $(EXEC) php artisan key:generate
 	$(EXEC) php artisan migrate

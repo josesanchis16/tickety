@@ -57,4 +57,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECUR
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](LICENSE). Third-party resources are listed in [CREDITS.md](CREDITS.md).
