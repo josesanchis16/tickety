@@ -3,7 +3,7 @@ variables:
   - name: baseUrl
     value: http://localhost:8000
   - name: email
-    value: jose1@example.com
+    value: test@example.com
   - secret: true
     name: password
   - name: xsrfToken

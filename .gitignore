@@ -1,2 +1,4 @@
 *DS_Store
 .env
+# Bruno environments are personal; copy Local.example.yml to Local.yml in each collection
+docs/bruno/*/environments/Local.yml
