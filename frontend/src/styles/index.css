@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+
+/* Design tokens: this is the only place where colors and fonts are defined. */
+@theme {
+	--font-sans: "DM Sans Variable", system-ui, sans-serif;
+	--color-ink: #1f2233;
+	--color-muted: #5b6074;
+	--color-surface: #f5f4f0;
+	--color-brand: #ff5a3c;
+	/* Darker than the brand red so that white text passes WCAG AA. */
+	--color-accent: #c23b20;
+}

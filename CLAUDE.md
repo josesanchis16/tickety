@@ -37,9 +37,10 @@ Frontend (Bun, not npm):
 ```sh
 docker compose exec frontend bun run build         # type-check and build
 docker compose exec frontend bunx biome check      # lint and format check; --write to fix
+docker compose exec frontend bun run test          # Vitest
 ```
 
-CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci` and the frontend build. A separate job requires every commit to be signed off (`git commit -s`).
+CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci`, the frontend build and the frontend tests. A separate job requires every commit to be signed off (`git commit -s`).
 
 `backend/package.json`, `vite.config.js` and `resources/` are Laravel skeleton leftovers; the UI belongs in `frontend/`.
 
@@ -48,7 +49,8 @@ CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, re
 Full rationale in `docs/adr/0003-convenciones-de-codigo.md`. `scripts/check-line-limit.sh` enforces the line limit in CI and in a Claude Code hook.
 
 - Frontend files have a hard limit of 200 lines (aim for 150). The backend has no limit.
-- Before creating a view or component, look for one to reuse. Generic components go in `components/ui/`, domain ones in `features/<domain>/`. Define design tokens once.
+- Before creating a view or component, look for one to reuse. Generic components go in `components/ui/`, domain ones in `features/<domain>/`. Define design tokens once (`frontend/src/styles/index.css`).
+- UI text is never hard-coded: add the key to both `frontend/src/i18n/locales/en` and `es`.
 - Backend layers: thin controllers; Form Requests for validation and authorization; one Action per use case; Services only for logic shared by several Actions or for external integrations; Policies for permissions; API Resources for output. No repository layer over Eloquent.
 
 ## Architecture

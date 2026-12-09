@@ -27,6 +27,7 @@ CI runs these on every pull request. Run them before you open one:
 docker compose exec app composer test
 docker compose exec app vendor/bin/pint --test
 docker compose exec frontend bunx biome ci
+docker compose exec frontend bun run test
 docker compose exec frontend bun run build
 ./scripts/check-line-limit.sh
 ```

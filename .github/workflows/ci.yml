@@ -45,6 +45,9 @@ jobs:
       - name: Run Biome Build
         run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bun run build"
 
+      - name: Run frontend tests
+        run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bun run test"
+
       - name: Check frontend line limit
         run: ./scripts/check-line-limit.sh
 
