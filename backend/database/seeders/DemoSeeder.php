@@ -4,7 +4,10 @@ namespace Database\Seeders;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Project\CreateProject;
+use App\Actions\ProjectMember\AddProjectMember;
 use App\Actions\Workspace\InstallWorkspace;
+use App\Enums\ProjectRole;
+use App\Enums\ProjectVisibility;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Database\Seeder;
@@ -20,7 +23,7 @@ class DemoSeeder extends Seeder
     /** Public on purpose, which is why this seeder refuses to run in production. */
     public const PASSWORD = 'tickety-demo-password';
 
-    public function run(InstallWorkspace $install, CreateNewUser $createNewUser, CreateProject $createProject): void
+    public function run(InstallWorkspace $install, CreateNewUser $createNewUser, CreateProject $createProject, AddProjectMember $addMember): void
     {
         if (! app()->environment('local', 'testing')) {
             throw new RuntimeException('Demo data has a public password: it only runs in local or testing.');
@@ -36,7 +39,7 @@ class DemoSeeder extends Seeder
             return;
         }
 
-        DB::transaction(function () use ($install, $createNewUser, $createProject) {
+        DB::transaction(function () use ($install, $createNewUser, $createProject, $addMember) {
             $install->handle([
                 'name' => 'Tickety Demo',
                 'locale' => 'es',
@@ -49,14 +52,20 @@ class DemoSeeder extends Seeder
                 ->forceFill(['locale' => 'en', 'email_verified_at' => now()])
                 ->save();
 
-            $createProject->handle([
+            $web = $createProject->handle([
                 'key' => 'WEB',
                 'name' => 'Web corporativa',
                 'description' => 'Rediseño de la web de la empresa.',
                 'client' => 'Acme',
                 'default_rate' => 45,
             ]);
-            $createProject->handle(['key' => 'APP', 'name' => 'Mobile app', 'color' => '#f59e0b']);
+            $createProject->handle([
+                'key' => 'APP',
+                'name' => 'Mobile app',
+                'color' => '#f59e0b',
+                'visibility' => ProjectVisibility::Internal,
+            ]);
+            $addMember->handle($web, self::USER_EMAIL, ProjectRole::Manager->value);
         });
 
         $this->showAccounts();

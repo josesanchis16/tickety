@@ -9,17 +9,27 @@ use App\Http\Requests\Project\StoreProjectRequest;
 use App\Http\Requests\Project\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
 use App\Models\Project;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 
 class ProjectController extends Controller
 {
-    public function index(): AnonymousResourceCollection
+    public function index(Request $request): AnonymousResourceCollection
     {
         Gate::authorize('viewAny', Project::class);
 
-        return ProjectResource::collection(Project::query()->orderBy('name')->orderBy('id')->paginate());
+        $user = $request->user();
+
+        return ProjectResource::collection(
+            Project::query()
+                ->visibleTo($user)
+                ->with(['members' => fn ($members) => $members->whereKey($user->id)])
+                ->orderBy('name')
+                ->orderBy('id')
+                ->paginate(),
+        );
     }
 
     public function show(Project $project): ProjectResource
