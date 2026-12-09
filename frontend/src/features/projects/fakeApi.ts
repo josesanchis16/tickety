@@ -1,0 +1,45 @@
+import { vi } from "vitest";
+
+const web = {
+	id: 1,
+	key: "WEB",
+	name: "Website",
+	description: null,
+	color: "#6366f1",
+	starts_on: null,
+	due_on: null,
+	client: "Acme",
+	status: "active",
+	default_rate: "45.00",
+};
+
+type Answer = { status: number; body?: object };
+
+/** Signed in, one project; `answers` overrides one "METHOD url" call. */
+export function fakeApi(answers: Record<string, Answer> = {}) {
+	const calls: string[] = [];
+	const bodies: unknown[] = [];
+
+	vi.stubGlobal("fetch", async (url: string, init: RequestInit = {}) => {
+		const call = `${init.method ?? "GET"} ${url}`;
+		calls.push(call);
+		if (init.body) bodies.push(JSON.parse(String(init.body)));
+		const answer = answers[call];
+		if (answer) {
+			return Response.json(answer.body ?? {}, { status: answer.status });
+		}
+		if (url === "/api/auth/me") {
+			return Response.json({ data: { id: 1, name: "Ada" } });
+		}
+		if (call === "GET /api/v1/projects?page=1") {
+			const meta = { current_page: 1, last_page: 2 };
+			return Response.json({ data: [web], meta });
+		}
+		if (call === "GET /api/v1/projects/1") {
+			return Response.json({ data: web });
+		}
+		return new Response(null, { status: 204 });
+	});
+
+	return { calls, bodies };
+}

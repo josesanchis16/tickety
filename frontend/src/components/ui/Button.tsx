@@ -1,11 +1,19 @@
 import type { ComponentProps } from "react";
 
-export function Button(props: ComponentProps<"button">) {
-	return (
-		<button
-			type="button"
-			{...props}
-			className="h-11 cursor-pointer rounded-lg bg-accent px-4 font-bold text-white disabled:cursor-wait disabled:opacity-60"
-		/>
-	);
+const variants = {
+	primary: "bg-accent text-white",
+	secondary: "border border-line bg-white text-ink",
+};
+
+type Variant = keyof typeof variants;
+
+/** Also for links that have to look like buttons. */
+export const buttonClass = (variant: Variant = "primary") =>
+	`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
+
+export function Button({
+	variant,
+	...props
+}: ComponentProps<"button"> & { variant?: Variant }) {
+	return <button type="button" {...props} className={buttonClass(variant)} />;
 }

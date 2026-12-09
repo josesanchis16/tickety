@@ -10,8 +10,49 @@
 		"locked": "Too many attempts. Wait a while and try again.",
 		"error": "Something went wrong. Reload the page and try again."
 	},
-	"home": {
-		"greeting": "Hello, {{name}}.",
-		"status": "Tickety is under development."
+	"layout": {
+		"main": "Main",
+		"breadcrumb": "Breadcrumb",
+		"back": "Back",
+		"unsaved": "You have unsaved changes. Leave and lose them?",
+		"notFound": "Page not found"
+	},
+	"projects": {
+		"title": "Projects",
+		"new": "New project",
+		"edit": "Edit project",
+		"empty": "There are no projects yet.",
+		"save": "Save",
+		"delete": "Delete project",
+		"confirmDelete": "Delete this project? This cannot be undone.",
+		"pagination": "Pagination",
+		"previous": "Previous",
+		"next": "Next",
+		"page": "Page {{page}} of {{last}}",
+		"forbidden": "Only administrators can manage projects.",
+		"missing": "This project does not exist.",
+		"hasTasks": "A project with tasks cannot be deleted. Archive it instead.",
+		"status": {
+			"active": "Active",
+			"paused": "Paused",
+			"archived": "Archived"
+		},
+		"fields": {
+			"name": "Name",
+			"key": "Key",
+			"description": "Description",
+			"color": "Color",
+			"starts_on": "Start date",
+			"due_on": "Due date",
+			"client": "Client",
+			"status": "Status",
+			"default_rate": "Hourly rate"
+		},
+		"invalid": {
+			"form": "Check the highlighted fields.",
+			"value": "This value is not valid.",
+			"key": "2 to 6 letters, not used by another project. It cannot change once the project has tasks.",
+			"due_on": "The due date cannot be before the start date."
+		}
 	}
 }

@@ -14,6 +14,8 @@ Queremos un proyecto limpio y fácil de mantener, también por dentro. Las regla
 - Antes de crear una vista o un componente se busca uno que se pueda reutilizar.
 - Los tokens de diseño (color, espaciado, tipografía) se definen una sola vez.
 - Ningún archivo de `src/` supera las 200 líneas (objetivo: 150).
+- Todas las pantallas viven dentro de la plantilla de administración (`src/layout/`) y llevan migas de pan (`PageHeader`).
+- Toda pantalla secundaria (crear, editar…) tiene botón de atrás (`backTo`) y avisa antes de perder cambios: marca `isDirty` en el store de Zustand con `useDirtyForm`.
 
 ### Backend
 | Pieza | Responsabilidad |
