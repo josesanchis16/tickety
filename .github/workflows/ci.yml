@@ -13,18 +13,9 @@ jobs:
       - name: Validate compose file
         run: docker compose config -q
 
-      - name: Build images
-        run: docker compose build
-
+      # The same command a newcomer runs, so every PR tests a start from scratch.
       - name: Start the stack
-        run: docker compose up -d --wait
-
-      - name: Prepare Laravel
-        run: |
-          cp backend/.env.example backend/.env
-          docker compose exec -T app composer install --no-interaction
-          docker compose exec -T app php artisan key:generate
-          docker compose exec -T app php artisan migrate --force
+        run: make dev
 
       - name: Check the app responds
         run: curl --fail -sS http://localhost:8000/up
