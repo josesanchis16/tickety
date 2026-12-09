@@ -73,6 +73,34 @@ class LoginTest extends TestCase
         $this->attemptLogin($user)->assertOk();
     }
 
+    public function test_unknown_email_and_wrong_password_get_the_same_answer(): void
+    {
+        $user = User::factory()->create();
+
+        $wrongPassword = $this->attemptLogin($user, 'wrong-password');
+        $unknownEmail = $this->postJson('/api/auth/login', [
+            'email' => 'nobody@example.com',
+            'password' => 'wrong-password',
+        ]);
+
+        $unknownEmail->assertStatus($wrongPassword->status())->assertExactJson($wrongPassword->json());
+    }
+
+    public function test_lockout_still_applies_when_redis_is_down(): void
+    {
+        config([
+            'cache.limiter' => 'limiter',
+            'database.redis.cache.host' => '127.0.0.1',
+            'database.redis.cache.port' => 1,
+            'database.redis.cache.max_retries' => 0,
+        ]);
+        $user = User::factory()->create();
+
+        $this->failLogin($user, times: 5);
+
+        $this->attemptLogin($user)->assertTooManyRequests();
+    }
+
     private function attemptLogin(User $user, string $password = 'password'): TestResponse
     {
         return $this->postJson('/api/auth/login', [

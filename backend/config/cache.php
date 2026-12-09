@@ -105,7 +105,18 @@ return [
             ],
         ],
 
+        // Login attempts are counted in Redis, and in the database while Redis is down.
+        'limiter' => [
+            'driver' => 'failover',
+            'stores' => [
+                'redis',
+                'database',
+            ],
+        ],
+
     ],
+
+    'limiter' => env('CACHE_LIMITER', 'limiter'),
 
     /*
     |--------------------------------------------------------------------------

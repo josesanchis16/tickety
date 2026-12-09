@@ -7,6 +7,10 @@
 	--color-ink: #1f2233;
 	--color-muted: #5b6074;
 	--color-surface: #f5f4f0;
+	--color-line: #e3e1da;
+	/* Control borders: dark enough for the 3:1 contrast that WCAG asks for. */
+	--color-slate: #4a4f66;
+	--color-faint: #c9cbd6;
 	--color-brand: #ff5a3c;
 	/* Darker than the brand red so that white text passes WCAG AA. */
 	--color-accent: #c23b20;

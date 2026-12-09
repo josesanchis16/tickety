@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Tickety is a time-tracking app in an early stage: `backend/` is a Laravel 13 API and `frontend/` is a React 19 + TypeScript + Vite SPA (only a placeholder screen so far). Architecture decisions live in `docs/adr/`, written in Spanish.
+Tickety is a time-tracking app in an early stage: `backend/` is a Laravel 13 API and `frontend/` is a React 19 + TypeScript + Vite SPA (only sign-in and a placeholder start page so far). Architecture decisions live in `docs/adr/`, written in Spanish.
 
 ## Commands
 
@@ -65,7 +65,7 @@ Session cookies only; no tokens are stored in the browser. The client fetches `/
 
 - **Fortify** provides login and logout under `/api/auth` (`prefix` in `config/fortify.php`), with the `web` middleware and `views` disabled. These routes are not in `routes/`. Other Fortify features (registration, password reset, 2FA, passkeys) are commented out in the config, although their actions and migrations already exist.
 - **Sanctum** protects the app's own routes with `auth:sanctum`. `statefulApi()` in `bootstrap/app.php` applies the session only when the request's `Origin` or `Referer` matches `config/sanctum.php`'s stateful domains, so non-browser clients must send one.
-- **Login throttling** is `app/Support/Auth/ProgressiveLoginRateLimiter`, bound over Fortify's `LoginRateLimiter` in `FortifyServiceProvider`: after 5 failures the lockout escalates from 1 minute to 1 hour. It only applies while `fortify.limiters.login` is `null`.
+- **Login throttling** is `app/Support/Auth/ProgressiveLoginRateLimiter`, bound over Fortify's `LoginRateLimiter` in `FortifyServiceProvider`: after 5 failures the lockout escalates from 1 minute to 1 hour. It only applies while `fortify.limiters.login` is `null`. Attempts are counted in the `limiter` cache store: Redis, falling back to the database.
 
 ### Routes
 
