@@ -46,4 +46,11 @@ Every commit needs a `Signed-off-by` line, which certifies that you have the rig
 git commit -s
 ```
 
+CI rejects pull requests with unsigned commits. To sign the commits you already made on your branch:
+
+```sh
+git rebase --signoff main
+git push --force-with-lease
+```
+
 Contributions are licensed under the [AGPL-3.0-or-later](LICENSE).

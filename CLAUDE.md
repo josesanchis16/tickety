@@ -39,7 +39,7 @@ docker compose exec frontend bun run build         # type-check and build
 docker compose exec frontend bunx biome check      # lint and format check; --write to fix
 ```
 
-CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci` and the frontend build.
+CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci` and the frontend build. A separate job requires every commit to be signed off (`git commit -s`).
 
 `backend/package.json`, `vite.config.js` and `resources/` are Laravel skeleton leftovers; the UI belongs in `frontend/`.
 

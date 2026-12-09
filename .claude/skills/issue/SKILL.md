@@ -20,5 +20,5 @@ Implement requirement `$ARGUMENTS`. Chat in Spanish; code and commits in English
    - `docker compose exec frontend bun run build`
    - `./scripts/check-line-limit.sh`
 8. **Show the diff summary** and wait for the user's review.
-9. **Commit** with Conventional Commits, referencing the ID. No mention of Claude.
+9. **Commit** with Conventional Commits, referencing the ID, signed off (`git commit -s`). No mention of Claude.
 10. **Stop.** Give the user the `git push` and `gh pr create` commands; they push and merge.
