@@ -3,9 +3,13 @@ name: CI
 on:
   pull_request:
     branches: [ main ]
+  # Keeps the README badge showing the state of main.
+  push:
+    branches: [ main ]
 
 jobs:
   dco:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -26,9 +30,18 @@ jobs:
       - name: Validate compose file
         run: docker compose config -q
 
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: backend/vendor
+          key: composer-${{ runner.os }}-${{ hashFiles('backend/composer.lock') }}
+
       # The same command a newcomer runs, so every PR tests a start from scratch.
       - name: Start the stack
         run: make dev
+
+      - name: Check the lockfile is up to date
+        run: git diff --exit-code frontend/bun.lock
 
       - name: Check the app responds
         run: curl --fail -sS http://localhost:8000/up
@@ -40,13 +53,20 @@ jobs:
         run: docker compose exec -T app vendor/bin/pint --test
 
       - name: Run Biome tests
-        run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bunx biome ci"
+        run: docker compose exec -T frontend bunx biome ci
 
       - name: Run Biome Build
-        run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bun run build"
+        run: docker compose exec -T frontend bun run build
 
       - name: Run frontend tests
-        run: docker compose run --rm --no-deps -T frontend sh -c "bun install --frozen-lockfile && bun run test"
+        run: docker compose exec -T frontend bun run test
+
+      # High and critical advisories fail the build.
+      - name: Audit PHP dependencies
+        run: docker compose exec -T app composer audit --ignore-severity=low --ignore-severity=medium
+
+      - name: Audit JavaScript dependencies
+        run: docker compose exec -T frontend bun audit --audit-level=high
 
       - name: Check frontend line limit
         run: ./scripts/check-line-limit.sh
