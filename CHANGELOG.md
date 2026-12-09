@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- Sign-in screen and sign out in the web app.
 - A start page in Spanish or English, following the browser language.
 - Session-based sign in and sign out through the API, with a progressive lockout after repeated failures.
 - `php artisan tickety:install` to create the workspace and the first administrator.

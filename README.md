@@ -2,7 +2,7 @@
 
 Self-hosted project and task manager with time tracking. Laravel API and React SPA.
 
-> Early development: there is no usable interface or production setup yet.
+> Early development: you can sign in, but there are no features or production setup yet.
 
 ## Requirements
 

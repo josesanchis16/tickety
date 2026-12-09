@@ -1,5 +1,17 @@
 {
+	"auth": {
+		"tagline": "Tasks and time, in the same place.",
+		"description": "Plan the work, track the time and see where the hours went. Self-hosted, open source.",
+		"title": "Sign in",
+		"email": "Email",
+		"password": "Password",
+		"signOut": "Sign out",
+		"failed": "Wrong email or password.",
+		"locked": "Too many attempts. Wait a while and try again.",
+		"error": "Something went wrong. Reload the page and try again."
+	},
 	"home": {
+		"greeting": "Hello, {{name}}.",
 		"status": "Tickety is under development."
 	}
 }

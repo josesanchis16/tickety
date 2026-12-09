@@ -2,6 +2,7 @@
 
 namespace App\Support\Auth;
 
+use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Fortify\LoginRateLimiter;
@@ -19,7 +20,7 @@ class ProgressiveLoginRateLimiter extends LoginRateLimiter
 
     public function availableIn(Request $request): int
     {
-        $until = Cache::get('login:until:'.$this->throttleKey($request), 0);
+        $until = $this->cache()->get('login:until:'.$this->throttleKey($request), 0);
 
         return max(0, $until - now()->timestamp);
     }
@@ -28,16 +29,16 @@ class ProgressiveLoginRateLimiter extends LoginRateLimiter
     {
         $key = $this->throttleKey($request);
 
-        Cache::add("login:fails:$key", 0, now()->addHour());
-        $fails = Cache::increment("login:fails:$key");
+        $this->cache()->add("login:fails:$key", 0, now()->addHour());
+        $fails = $this->cache()->increment("login:fails:$key");
 
         if ($fails >= self::MAX_ATTEMPTS) {
-            Cache::add("login:level:$key", 0, now()->addDay());
-            $level = Cache::increment("login:level:$key") - 1;
+            $this->cache()->add("login:level:$key", 0, now()->addDay());
+            $level = $this->cache()->increment("login:level:$key") - 1;
             $seconds = self::STEPS[min($level, count(self::STEPS) - 1)];
 
-            Cache::put("login:until:$key", now()->addSeconds($seconds)->timestamp, $seconds);
-            Cache::forget("login:fails:$key");
+            $this->cache()->put("login:until:$key", now()->addSeconds($seconds)->timestamp, $seconds);
+            $this->cache()->forget("login:fails:$key");
         }
     }
 
@@ -45,8 +46,13 @@ class ProgressiveLoginRateLimiter extends LoginRateLimiter
     {
         $key = $this->throttleKey($request);
 
-        Cache::forget("login:fails:$key");
-        Cache::forget("login:level:$key");
-        Cache::forget("login:until:$key");
+        $this->cache()->forget("login:fails:$key");
+        $this->cache()->forget("login:level:$key");
+        $this->cache()->forget("login:until:$key");
+    }
+
+    private function cache(): Repository
+    {
+        return Cache::store(config('cache.limiter'));
     }
 }

@@ -1,5 +1,17 @@
 {
+	"auth": {
+		"tagline": "Tareas y tiempo, en el mismo sitio.",
+		"description": "Planifica el trabajo, registra el tiempo y mira en qué se van las horas. Autoalojable y de código abierto.",
+		"title": "Iniciar sesión",
+		"email": "Correo electrónico",
+		"password": "Contraseña",
+		"signOut": "Cerrar sesión",
+		"failed": "El correo o la contraseña no son correctos.",
+		"locked": "Demasiados intentos. Espera un rato y vuelve a probar.",
+		"error": "Algo ha fallado. Recarga la página y vuelve a probar."
+	},
 	"home": {
+		"greeting": "Hola, {{name}}.",
 		"status": "Tickety está en desarrollo."
 	}
 }
