@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Actions\Fortify\CreateNewUser;
+use App\Actions\Project\CreateProject;
 use App\Actions\Workspace\InstallWorkspace;
 use App\Models\User;
 use App\Models\Workspace;
@@ -19,7 +20,7 @@ class DemoSeeder extends Seeder
     /** Public on purpose, which is why this seeder refuses to run in production. */
     public const PASSWORD = 'tickety-demo-password';
 
-    public function run(InstallWorkspace $install, CreateNewUser $createNewUser): void
+    public function run(InstallWorkspace $install, CreateNewUser $createNewUser, CreateProject $createProject): void
     {
         if (! app()->environment('local', 'testing')) {
             throw new RuntimeException('Demo data has a public password: it only runs in local or testing.');
@@ -35,7 +36,7 @@ class DemoSeeder extends Seeder
             return;
         }
 
-        DB::transaction(function () use ($install, $createNewUser) {
+        DB::transaction(function () use ($install, $createNewUser, $createProject) {
             $install->handle([
                 'name' => 'Tickety Demo',
                 'locale' => 'es',
@@ -47,6 +48,15 @@ class DemoSeeder extends Seeder
             $createNewUser->create($this->account('Demo User', self::USER_EMAIL))
                 ->forceFill(['locale' => 'en', 'email_verified_at' => now()])
                 ->save();
+
+            $createProject->handle([
+                'key' => 'WEB',
+                'name' => 'Web corporativa',
+                'description' => 'Rediseño de la web de la empresa.',
+                'client' => 'Acme',
+                'default_rate' => 45,
+            ]);
+            $createProject->handle(['key' => 'APP', 'name' => 'Mobile app', 'color' => '#f59e0b']);
         });
 
         $this->showAccounts();

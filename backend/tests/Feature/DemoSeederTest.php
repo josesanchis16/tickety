@@ -25,6 +25,7 @@ class DemoSeederTest extends TestCase
         $user = User::firstWhere('email', DemoSeeder::USER_EMAIL);
         $this->assertSame(UserRole::User, $user->role);
         $this->assertSame('en', $user->locale);
+        $this->assertDatabaseCount('projects', 2);
     }
 
     #[DataProvider('demoEmails')]
@@ -55,6 +56,7 @@ class DemoSeederTest extends TestCase
 
         $this->assertDatabaseCount('workspaces', 1);
         $this->assertDatabaseCount('users', 2);
+        $this->assertDatabaseCount('projects', 2);
     }
 
     public function test_it_leaves_an_existing_installation_untouched(): void
