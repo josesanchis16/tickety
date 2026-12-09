@@ -47,6 +47,10 @@ make down    # stop (data is kept)
 
 Tests: `docker compose exec app composer test`.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 See [LICENSE](LICENSE).
