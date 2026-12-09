@@ -24,8 +24,9 @@ class ProjectResource extends JsonResource
             'due_on' => $this->due_on?->toDateString(),
             'client' => $this->client,
             'status' => $this->status,
-            // Only admins reach this resource today; hide it from members (TKY-PRJ-02).
-            'default_rate' => $this->default_rate,
+            'visibility' => $this->visibility,
+            // Rates are for admins and managers only.
+            'default_rate' => $this->when($request->user()->can('update', $this->resource), fn () => $this->default_rate),
         ];
     }
 }

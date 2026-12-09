@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Project;
 
 use App\Enums\ProjectStatus;
+use App\Enums\ProjectVisibility;
 use App\Models\Project;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -38,6 +39,7 @@ class StoreProjectRequest extends FormRequest
             ],
             'client' => ['nullable', 'string', 'max:255'],
             'status' => ['sometimes', Rule::enum(ProjectStatus::class)],
+            'visibility' => ['sometimes', Rule::enum(ProjectVisibility::class)],
             'default_rate' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
         ];
     }

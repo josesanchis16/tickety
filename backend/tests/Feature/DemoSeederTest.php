@@ -26,6 +26,7 @@ class DemoSeederTest extends TestCase
         $this->assertSame(UserRole::User, $user->role);
         $this->assertSame('en', $user->locale);
         $this->assertDatabaseCount('projects', 2);
+        $this->assertDatabaseHas('project_members', ['user_id' => $user->id, 'role' => 'manager']);
     }
 
     #[DataProvider('demoEmails')]

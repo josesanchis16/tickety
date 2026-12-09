@@ -1,0 +1,26 @@
+info:
+  name: update-member
+  type: http
+  seq: 7
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/projects/{{projectId}}/members/{{memberId}}"
+  body:
+    type: json
+    data: |-
+      { "role": "manager" }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

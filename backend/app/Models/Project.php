@@ -2,13 +2,19 @@
 
 namespace App\Models;
 
+use App\Enums\ProjectRole;
 use App\Enums\ProjectStatus;
+use App\Enums\ProjectVisibility;
+use App\Enums\UserRole;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-#[Fillable(['key', 'name', 'description', 'color', 'starts_on', 'due_on', 'client', 'status', 'default_rate'])]
+#[Fillable(['key', 'name', 'description', 'color', 'starts_on', 'due_on', 'client', 'status', 'visibility', 'default_rate'])]
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
@@ -18,8 +24,38 @@ class Project extends Model
     protected $attributes = [
         'color' => '#6366f1',
         'status' => ProjectStatus::Active->value,
+        'visibility' => ProjectVisibility::Private->value,
         'task_counter' => 0,
     ];
+
+    /** @return BelongsToMany<User, $this> */
+    public function members(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'project_members')->withPivot('role')->withTimestamps();
+    }
+
+    /** Eager load "members" filtered to this user to avoid one query per project in lists. */
+    public function roleOf(User $user): ?ProjectRole
+    {
+        $member = $this->relationLoaded('members')
+            ? $this->members->find($user->id)
+            : $this->members()->find($user->id);
+
+        return $member ? ProjectRole::from($member->pivot->role) : null;
+    }
+
+    /** The list counterpart of ProjectPolicy::view: change both together. */
+    #[Scope]
+    protected function visibleTo(Builder $query, User $user): void
+    {
+        if ($user->role === UserRole::Admin) {
+            return;
+        }
+
+        $query->where(fn (Builder $query) => $query
+            ->where('visibility', ProjectVisibility::Internal)
+            ->orWhereHas('members', fn (Builder $members) => $members->whereKey($user->id)));
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -32,6 +68,7 @@ class Project extends Model
             'starts_on' => 'date',
             'due_on' => 'date',
             'status' => ProjectStatus::class,
+            'visibility' => ProjectVisibility::class,
             'default_rate' => 'decimal:2',
             'task_counter' => 'integer',
         ];

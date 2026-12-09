@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Project;
 
 use Closure;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 /** Partial update: same rules as creating, applied to the fields that are sent. */
@@ -10,7 +11,10 @@ class UpdateProjectRequest extends StoreProjectRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('update', $this->route('project'));
+        // authorize(), not can(): it keeps the policy's 404.
+        Gate::authorize('update', $this->route('project'));
+
+        return true;
     }
 
     /** The stored dates fill the gaps, so sending only one is still checked against the other. */
