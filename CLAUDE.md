@@ -26,6 +26,7 @@ First-time setup, after `make dev` and `make install`:
 cp backend/.env.example backend/.env
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate
+docker compose exec app php artisan tickety:install   # workspace and administrator
 ```
 
 Backend:
@@ -78,6 +79,10 @@ Session cookies only; no tokens are stored in the browser. The client fetches `/
 ### One running timer per user (ADR 0002, not implemented yet)
 
 Enforce it with a PostgreSQL partial unique index on `user_id` for rows with no end time, not with an application-level check. The backend catches the violation and returns 409.
+
+### Upgrades
+
+Tickety is self-hosted, so existing installations upgrade in place: add new migrations instead of editing existing ones, and make new columns nullable or give them a default.
 
 ### Database in tests
 
