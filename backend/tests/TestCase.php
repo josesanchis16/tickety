@@ -15,9 +15,11 @@ abstract class TestCase extends BaseTestCase
     {
         $connection = config('database.default');
 
-        if (config("database.connections.$connection.database") !== ':memory:') {
+        $database = (string) config("database.connections.$connection.database");
+
+        if (! str_ends_with($database, '_test')) {
             throw new RuntimeException(
-                "Tests must use the in-memory database, got [$connection]. Run: php artisan optimize:clear"
+                "Tests must use a database ending in _test, got [$database]. Run: php artisan optimize:clear"
             );
         }
 

@@ -1,5 +1,8 @@
 <img src="docs/brand/tickety-a.png" alt="Tickety" width="320">
 
+[![CI](https://github.com/josesanchis16/tickety/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/josesanchis16/tickety/actions/workflows/ci.yml)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](LICENSE)
+
 Self-hosted project and task manager with time tracking. Laravel API and React SPA.
 
 > Early development: you can sign in, but there are no features or production setup yet.

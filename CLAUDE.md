@@ -40,7 +40,7 @@ docker compose exec frontend bunx biome check      # lint and format check; --wr
 docker compose exec frontend bun run test          # Vitest
 ```
 
-CI (`.github/workflows/ci.yml`, on PRs to `main`) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci`, the frontend build and the frontend tests. A separate job requires every commit to be signed off (`git commit -s`).
+CI (`.github/workflows/ci.yml`, on PRs to `main` and on pushes to it) builds the stack, migrates, requests `/up`, then runs the backend tests, `pint --test`, `biome ci`, the frontend build, the frontend tests and dependency audits. A separate job requires every commit to be signed off (`git commit -s`).
 
 `backend/package.json`, `vite.config.js` and `resources/` are Laravel skeleton leftovers; the UI belongs in `frontend/`.
 
@@ -81,7 +81,7 @@ Tickety is self-hosted, so existing installations upgrade in place: add new migr
 
 ### Database in tests
 
-Development uses PostgreSQL, but `phpunit.xml` runs tests on in-memory SQLite. Tests of PostgreSQL-specific behavior, such as the constraint above, do not prove anything about production unless they run against Postgres.
+Tests run on PostgreSQL, in a separate `tickety_test` database that `make dev` creates. `tests/TestCase.php` refuses any database whose name does not end in `_test`.
 
 ## API requests
 

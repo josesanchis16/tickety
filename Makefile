@@ -11,6 +11,9 @@ dev:
 	docker compose up -d --wait frontend
 	$(EXEC) composer install --no-interaction
 	@grep -q '^APP_KEY=base64:' backend/.env || $(EXEC) php artisan key:generate
+	# Tests wipe their database, so they get their own.
+	@docker compose exec -T postgres psql -U tickety -d tickety -tAc "SELECT 1 FROM pg_database WHERE datname = 'tickety_test'" | grep -q 1 \
+		|| docker compose exec -T postgres createdb -U tickety tickety_test
 	$(EXEC) php artisan migrate
 	$(EXEC) php artisan db:seed
 	@printf '\nTickety is running\n  App      http://localhost:8000\n  Mailpit  http://localhost:8025\n'
