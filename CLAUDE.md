@@ -11,7 +11,7 @@ Tickety is a time-tracking app in an early stage: `backend/` is a Laravel 13 API
 Everything runs in Docker Compose. From the repo root:
 
 ```sh
-make dev        # start the stack
+make dev        # build, start, install, migrate and seed demo data; safe to repeat
 make install    # composer install + bun install, inside containers
 make logs
 make shell      # bash in the PHP container
@@ -20,14 +20,7 @@ make down
 
 The app is at http://localhost:8000 (Mailpit at :8025, Postgres at :5432).
 
-First-time setup, after `make dev` and `make install`:
-
-```sh
-cp backend/.env.example backend/.env
-docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate
-docker compose exec app php artisan tickety:install   # workspace and administrator
-```
+`make dev` seeds demo accounts (`DemoSeeder`) only when there is no workspace. To set up a workspace with your own data instead, use `php artisan tickety:install` on an unseeded database.
 
 Backend:
 

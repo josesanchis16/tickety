@@ -64,6 +64,12 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    # Lets "up --wait" hold until Vite answers, so the app URL does not return 502.
+    healthcheck:
+      test: ["CMD", "bun", "-e", "await fetch('http://localhost:5173')"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
 
 
 volumes:

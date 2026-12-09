@@ -1,7 +1,16 @@
 .PHONY: dev down logs shell install
 
+EXEC = docker compose exec -T app
+
+# Safe to run again: it keeps an existing .env, APP_KEY and data.
 dev:
-	docker compose up -d
+	@test -f backend/.env || cp backend/.env.example backend/.env
+	docker compose up -d --build --wait
+	$(EXEC) composer install --no-interaction
+	@grep -q '^APP_KEY=base64:' backend/.env || $(EXEC) php artisan key:generate
+	$(EXEC) php artisan migrate
+	$(EXEC) php artisan db:seed
+	@printf '\nTickety is running\n  App      http://localhost:8000\n  Mailpit  http://localhost:8025\n'
 
 down:
 	docker compose down
