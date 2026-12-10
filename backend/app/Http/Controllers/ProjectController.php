@@ -32,9 +32,13 @@ class ProjectController extends Controller
         return ProjectResource::collection($projects);
     }
 
-    public function show(Project $project): ProjectResource
+    public function show(Request $request, Project $project): ProjectResource
     {
         Gate::authorize('view', $project);
+
+        $project->loadExists([
+            'joinRequests as join_requested' => fn ($requests) => $requests->where('user_id', $request->user()->id),
+        ]);
 
         return new ProjectResource($project);
     }

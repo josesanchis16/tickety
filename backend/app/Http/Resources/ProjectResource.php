@@ -31,7 +31,10 @@ class ProjectResource extends JsonResource
             'can' => [
                 'update' => $request->user()->can('update', $this->resource),
                 'delete' => $request->user()->can('delete', $this->resource),
+                'join' => $request->user()->can('join', $this->resource),
             ],
+            // Only when showing one project.
+            'join_requested' => $this->whenHas('join_requested'),
         ];
     }
 }

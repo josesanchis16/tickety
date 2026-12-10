@@ -15,11 +15,13 @@ export type Project = {
 	status: ProjectStatus;
 	visibility: ProjectVisibility;
 	default_rate?: string | null; //Missing unless the user can edit the project.
-	can: { update: boolean; delete: boolean };
+	can: { update: boolean; delete: boolean; join: boolean };
+	/** Only in the answer for one project. */
+	join_requested?: boolean;
 };
 
 /** What the form holds. The API reads an empty string as null. */
 export type ProjectValues = Record<
-	Exclude<keyof Project, "id" | "can">,
+	Exclude<keyof Project, "id" | "can" | "join_requested">,
 	string
 >;

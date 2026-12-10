@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectJoinRequestController;
 use App\Http\Controllers\ProjectMemberController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,4 +14,14 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         ->except('show')
         ->scoped()
         ->whereNumber(['project', 'member']);
+
+    Route::apiResource('projects.join-requests', ProjectJoinRequestController::class)
+        ->only(['index', 'store', 'destroy'])
+        ->parameters(['join-requests' => 'joinRequest'])
+        ->scoped()
+        ->whereNumber(['project', 'joinRequest']);
+    Route::post('projects/{project}/join-requests/{joinRequest}/approve', [ProjectJoinRequestController::class, 'approve'])
+        ->scopeBindings()
+        ->whereNumber(['project', 'joinRequest'])
+        ->name('projects.join-requests.approve');
 });

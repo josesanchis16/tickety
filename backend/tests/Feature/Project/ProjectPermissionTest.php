@@ -23,16 +23,20 @@ class ProjectPermissionTest extends TestCase
         'add member' => ['POST', '/api/v1/projects/{project}/members'],
         'change member' => ['PATCH', '/api/v1/projects/{project}/members/{member}'],
         'remove member' => ['DELETE', '/api/v1/projects/{project}/members/{member}'],
+        'ask to join' => ['POST', '/api/v1/projects/{project}/join-requests'],
+        'list requests' => ['GET', '/api/v1/projects/{project}/join-requests'],
+        'approve request' => ['POST', '/api/v1/projects/{project}/join-requests/{request}/approve'],
+        'reject request' => ['DELETE', '/api/v1/projects/{project}/join-requests/{request}'],
     ];
 
     /** Expected status per caller, in the order of ENDPOINTS. */
     private const MATRIX = [
-        'admin' => [200, 200, 201, 200, 204, 201, 200, 204],
-        'manager' => [200, 200, 403, 200, 403, 201, 200, 204],
-        'member' => [200, 200, 403, 403, 403, 403, 403, 403],
-        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403],
-        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403],
-        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404],
+        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 403, 200, 204, 204],
+        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 403, 200, 204, 204],
+        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403],
+        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403],
+        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403],
+        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404],
     ];
 
     #[DataProvider('cells')]
@@ -47,10 +51,11 @@ class ProjectPermissionTest extends TestCase
             $project->members()->attach($user, ['role' => $role]);
         }
 
+        $joinRequest = $project->joinRequests()->create(['user_id' => User::factory()->create()->id]);
         [$method, $path] = self::ENDPOINTS[$endpoint];
 
         $this->actingAs($user)
-            ->json($method, strtr($path, ['{project}' => $project->id, '{member}' => $member->id]), [
+            ->json($method, strtr($path, ['{project}' => $project->id, '{member}' => $member->id, '{request}' => $joinRequest->id]), [
                 'key' => 'NEW',
                 'name' => 'New',
                 'email' => User::factory()->create()->email,
@@ -74,7 +79,7 @@ class ProjectPermissionTest extends TestCase
     {
         $project = Project::factory()->create();
 
-        $this->json($method, strtr($path, ['{project}' => $project->id, '{member}' => 1]))->assertUnauthorized();
+        $this->json($method, strtr($path, ['{project}' => $project->id, '{member}' => 1, '{request}' => 1]))->assertUnauthorized();
     }
 
     /** @return array<string, array{string, string}> */

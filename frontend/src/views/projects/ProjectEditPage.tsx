@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { buttonClass } from "../../components/ui/Button";
 import { paths } from "../../constants/paths";
 import { errorKey } from "../../features/projects/api/errorKey";
+import { JoinButton } from "../../features/projects/components/JoinButton";
 import { ProjectForm } from "../../features/projects/components/ProjectForm";
 import { useProject } from "../../features/projects/hooks/useProject";
 import { PageLayout } from "../../layout/PageLayout";
@@ -23,13 +24,16 @@ export function ProjectEditPage() {
 			backTo={paths.projects}
 			actions={
 				project && (
-					<Link
-						to={paths.projectMembers}
-						params={{ projectId }}
-						className={buttonClass("secondary")}
-					>
-						{t("members.title")}
-					</Link>
+					<>
+						<JoinButton project={project} />
+						<Link
+							to={paths.projectMembers}
+							params={{ projectId }}
+							className={buttonClass("secondary")}
+						>
+							{t("members.title")}
+						</Link>
+					</>
 				)
 			}
 		>
