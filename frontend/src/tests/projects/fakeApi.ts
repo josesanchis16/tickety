@@ -12,13 +12,23 @@ const web = {
 	status: "active",
 	visibility: "private",
 	default_rate: "45.00",
-	can: { update: true, delete: true },
+	can: { update: true, delete: true, join: false },
 };
+
+const alan = { id: 7, name: "Alan", email: "alan@x.test" };
 
 const grace = { id: 2, name: "Grace", email: "grace@x.test", role: "member" };
 
 export const readOnly = {
-	data: { ...web, can: { update: false, delete: false } },
+	data: { ...web, can: { update: false, delete: false, join: false } },
+};
+
+export const joinable = {
+	data: {
+		...web,
+		can: { update: false, delete: false, join: true },
+		join_requested: false,
+	},
 };
 
 type Answer = { status: number; body?: object };
@@ -49,6 +59,10 @@ export function fakeApi(answers: Record<string, Answer> = {}) {
 		if (call === "GET /api/v1/projects/1/members?page=1") {
 			const meta = { current_page: 1, last_page: 1 };
 			return Response.json({ data: [grace], meta });
+		}
+		if (call === "GET /api/v1/projects/1/join-requests") {
+			const meta = { current_page: 1, last_page: 1 };
+			return Response.json({ data: [alan], meta });
 		}
 		return new Response(null, { status: 204 });
 	});

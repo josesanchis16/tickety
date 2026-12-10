@@ -80,7 +80,7 @@ class ProjectMemberTest extends TestCase
 
         $this->getJson('/api/auth/me')->assertJsonPath('data.role', 'user');
         $this->getJson("/api/v1/projects/{$project->id}")
-            ->assertJsonPath('data.can', ['update' => true, 'delete' => false]);
+            ->assertJsonPath('data.can', ['update' => true, 'delete' => false, 'join' => false]);
     }
 
     public function test_only_managers_see_emails(): void

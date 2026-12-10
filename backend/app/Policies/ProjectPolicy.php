@@ -36,6 +36,16 @@ class ProjectPolicy
         return $allowed ? Response::allow() : $this->deny($user, $project);
     }
 
+    /** Asking to join. Admins already reach everything. */
+    public function join(User $user, Project $project): Response
+    {
+        $allowed = $user->role !== UserRole::Admin
+            && $project->visibility === ProjectVisibility::Internal
+            && $project->roleOf($user) === null;
+
+        return $allowed ? Response::allow() : $this->deny($user, $project);
+    }
+
     public function delete(User $user, Project $project): Response
     {
         return $user->role === UserRole::Admin ? Response::allow() : $this->deny($user, $project);

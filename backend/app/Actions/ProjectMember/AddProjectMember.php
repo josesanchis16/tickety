@@ -18,7 +18,10 @@ class AddProjectMember
 
         try {
             // The unique index decides, so two requests at once cannot both add them.
-            DB::transaction(fn () => $project->members()->attach($user, ['role' => $role]));
+            DB::transaction(function () use ($project, $user, $role) {
+                $project->members()->attach($user, ['role' => $role]);
+                $project->joinRequests()->where('user_id', $user->id)->delete();
+            });
         } catch (UniqueConstraintViolationException) {
             throw ValidationException::withMessages(['email' => 'This user is already a member.']);
         }

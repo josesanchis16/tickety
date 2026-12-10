@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['key', 'name', 'description', 'color', 'starts_on', 'due_on', 'client', 'status', 'visibility', 'default_rate'])]
 class Project extends Model
@@ -32,6 +33,12 @@ class Project extends Model
     public function members(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'project_members')->withPivot('role')->withTimestamps();
+    }
+
+    /** @return HasMany<ProjectJoinRequest, $this> */
+    public function joinRequests(): HasMany
+    {
+        return $this->hasMany(ProjectJoinRequest::class);
     }
 
     /** Eager load "members" filtered to this user to avoid one query per project in lists. */
