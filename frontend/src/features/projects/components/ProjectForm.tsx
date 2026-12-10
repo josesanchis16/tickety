@@ -55,7 +55,7 @@ export function ProjectForm({ project, heading }: Props) {
 					{submit}
 				</div>
 			)}
-			<div className="flex max-w-[640px] flex-col gap-3.5 rounded-card border border-line bg-white p-5">
+			<div className="flex flex-col gap-3.5 rounded-card border border-line bg-white p-5">
 				<fieldset disabled={!canEdit} className="contents">
 					<ProjectFields
 						project={project}

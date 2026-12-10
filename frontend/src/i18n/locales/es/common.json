@@ -118,5 +118,14 @@
 			"button": "Desarchivar",
 			"confirm": "¿Recuperar este proyecto?"
 		}
+	},
+	"workflow": {
+		"statuses": "Estados",
+		"hint": "Cada estado pertenece a una categoría, y los informes usan la categoría.",
+		"category": {
+			"todo": "Por hacer",
+			"in_progress": "En curso",
+			"done": "Hecho"
+		}
 	}
 }
