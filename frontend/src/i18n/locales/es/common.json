@@ -15,7 +15,8 @@
 		"breadcrumb": "Migas de pan",
 		"back": "Atrás",
 		"unsaved": "Tienes cambios sin guardar. ¿Salir y perderlos?",
-		"notFound": "Página no encontrada"
+		"notFound": "Página no encontrada",
+		"close": "Cerrar"
 	},
 	"projects": {
 		"title": "Proyectos",
@@ -126,6 +127,27 @@
 			"todo": "Por hacer",
 			"in_progress": "En curso",
 			"done": "Hecho"
+		},
+		"add": "Añadir estado",
+		"cancel": "Cancelar",
+		"delete": "Borrar estado",
+		"deleteName": "Borrar {{name}}",
+		"edit": "Editar {{name}}",
+		"reorder": "Reordenar {{name}}",
+		"deleteTitle": "¿Borrar «{{name}}»?",
+		"deleteWarning": "No se puede deshacer.",
+		"taken": "El proyecto ya tiene un estado con este nombre.",
+		"lastOfCategory": "Cada categoría necesita al menos un estado.",
+		"dragHint": "Arrastra para reordenar.",
+		"fields": {
+			"name": "Nombre",
+			"color": "Color",
+			"category": "Categoría"
+		},
+		"drag": {
+			"instructions": "Pulsa espacio para coger el estado, muévelo con las flechas, espacio para soltarlo y escape para cancelar.",
+			"position": "{{name}}, posición {{position}} de {{total}}.",
+			"cancelled": "Reordenación cancelada."
 		}
 	}
 }

@@ -11,3 +11,8 @@ export function ProjectPlaceholderPage({ settings }: { settings?: boolean }) {
 		</ProjectLayout>
 	);
 }
+
+// Its own component: wrapping a lazy one in a route stops the router preloading it.
+export const SettingsPlaceholderPage = () => (
+	<ProjectPlaceholderPage settings />
+);

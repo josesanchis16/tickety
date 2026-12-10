@@ -15,7 +15,8 @@
 		"breadcrumb": "Breadcrumb",
 		"back": "Back",
 		"unsaved": "You have unsaved changes. Leave and lose them?",
-		"notFound": "Page not found"
+		"notFound": "Page not found",
+		"close": "Close"
 	},
 	"projects": {
 		"title": "Projects",
@@ -126,6 +127,27 @@
 			"todo": "To do",
 			"in_progress": "In progress",
 			"done": "Done"
+		},
+		"add": "Add status",
+		"cancel": "Cancel",
+		"delete": "Delete status",
+		"deleteName": "Delete {{name}}",
+		"edit": "Edit {{name}}",
+		"reorder": "Reorder {{name}}",
+		"deleteTitle": "Delete \"{{name}}\"?",
+		"deleteWarning": "This cannot be undone.",
+		"taken": "The project already has a status with this name.",
+		"lastOfCategory": "Every category needs at least one status.",
+		"dragHint": "Drag to reorder.",
+		"fields": {
+			"name": "Name",
+			"color": "Color",
+			"category": "Category"
+		},
+		"drag": {
+			"instructions": "Press space to pick the status up, use the arrow keys to move it, space to drop it and escape to cancel.",
+			"position": "{{name}}, position {{position}} of {{total}}.",
+			"cancelled": "Reordering cancelled."
 		}
 	}
 }
