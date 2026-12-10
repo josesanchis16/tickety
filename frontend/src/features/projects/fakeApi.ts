@@ -10,7 +10,15 @@ const web = {
 	due_on: null,
 	client: "Acme",
 	status: "active",
+	visibility: "private",
 	default_rate: "45.00",
+	can: { update: true, delete: true },
+};
+
+const grace = { id: 2, name: "Grace", email: "grace@x.test", role: "member" };
+
+export const readOnly = {
+	data: { ...web, can: { update: false, delete: false } },
 };
 
 type Answer = { status: number; body?: object };
@@ -29,7 +37,7 @@ export function fakeApi(answers: Record<string, Answer> = {}) {
 			return Response.json(answer.body ?? {}, { status: answer.status });
 		}
 		if (url === "/api/auth/me") {
-			return Response.json({ data: { id: 1, name: "Ada" } });
+			return Response.json({ data: { id: 1, name: "Ada", role: "admin" } });
 		}
 		if (call === "GET /api/v1/projects?page=1") {
 			const meta = { current_page: 1, last_page: 2 };
@@ -37,6 +45,10 @@ export function fakeApi(answers: Record<string, Answer> = {}) {
 		}
 		if (call === "GET /api/v1/projects/1") {
 			return Response.json({ data: web });
+		}
+		if (call === "GET /api/v1/projects/1/members?page=1") {
+			const meta = { current_page: 1, last_page: 1 };
+			return Response.json({ data: [grace], meta });
 		}
 		return new Response(null, { status: 204 });
 	});

@@ -1,6 +1,11 @@
 import { ApiError, api } from "../../lib/api";
 
-export type User = { id: number; name: string; email: string };
+export type User = {
+	id: number;
+	name: string;
+	email: string;
+	role: "admin" | "user";
+};
 
 /** Resolves to null when nobody is signed in. */
 export async function getUser(): Promise<User | null> {

@@ -25,11 +25,7 @@
 		"save": "Guardar",
 		"delete": "Borrar proyecto",
 		"confirmDelete": "¿Borrar este proyecto? No se puede deshacer.",
-		"pagination": "Paginación",
-		"previous": "Anterior",
-		"next": "Siguiente",
-		"page": "Página {{page}} de {{last}}",
-		"forbidden": "Solo los administradores pueden gestionar proyectos.",
+		"forbidden": "No tienes permiso para hacer esto.",
 		"missing": "Este proyecto no existe.",
 		"hasTasks": "Un proyecto con tareas no se puede borrar. Archívalo.",
 		"status": {
@@ -46,13 +42,40 @@
 			"due_on": "Fecha de fin",
 			"client": "Cliente",
 			"status": "Estado",
-			"default_rate": "Tarifa por hora"
+			"default_rate": "Tarifa por hora",
+			"visibility": "Visibilidad"
 		},
 		"invalid": {
 			"form": "Revisa los campos marcados.",
 			"value": "Este valor no es válido.",
 			"key": "De 2 a 6 letras y sin repetir en otro proyecto. No se puede cambiar cuando el proyecto ya tiene tareas.",
 			"due_on": "La fecha de fin no puede ser anterior a la de inicio."
+		},
+		"visibility": {
+			"private": "Privado (solo miembros)",
+			"internal": "Interno (lo ve todo el mundo)"
+		}
+	},
+	"pagination": {
+		"label": "Paginación",
+		"previous": "Anterior",
+		"next": "Siguiente",
+		"page": "Página {{page}} de {{last}}"
+	},
+	"members": {
+		"title": "Miembros",
+		"add": "Añadir miembro",
+		"remove": "Retirar",
+		"empty": "Este proyecto aún no tiene miembros.",
+		"email": "Correo electrónico",
+		"roleLabel": "Rol",
+		"roleOf": "Rol de {{name}}",
+		"confirmRemove": "¿Retirar a {{name}} de este proyecto?",
+		"rejected": "Ningún usuario tiene este correo, o ya es miembro.",
+		"role": {
+			"manager": "Manager",
+			"member": "Miembro",
+			"viewer": "Observador"
 		}
 	}
 }

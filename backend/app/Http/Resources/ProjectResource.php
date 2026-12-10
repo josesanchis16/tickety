@@ -27,6 +27,11 @@ class ProjectResource extends JsonResource
             'visibility' => $this->visibility,
             // Rates are for admins and managers only.
             'default_rate' => $this->when($request->user()->can('update', $this->resource), fn () => $this->default_rate),
+            // So the screens can hide what the API would refuse.
+            'can' => [
+                'update' => $request->user()->can('update', $this->resource),
+                'delete' => $request->user()->can('delete', $this->resource),
+            ],
         ];
     }
 }
