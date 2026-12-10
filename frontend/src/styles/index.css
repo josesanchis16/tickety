@@ -13,6 +13,8 @@
 	/* Control borders: dark enough for the 3:1 contrast that WCAG asks for. */
 	--color-slate: #4a4f66;
 	--color-faint: #c9cbd6;
+	/* Text on the dark sidebar. */
+	--color-sidebar: #e4e5ec;
 	--color-brand: #ff5a3c;
 	/* Darker than the brand red so that white text passes WCAG AA. */
 	--color-accent: #c23b20;
