@@ -59,7 +59,7 @@ export function LoginPage({
 				<img src={logo} alt="Tickety" className="w-48 lg:hidden" />
 				<form
 					onSubmit={submit}
-					className="flex w-full max-w-sm flex-col gap-5 rounded-2xl border border-line bg-white p-9"
+					className="flex w-full max-w-sm flex-col gap-5 rounded-card border border-line bg-white p-9"
 				>
 					<h1 className="text-2xl font-bold">{t("auth.title")}</h1>
 					<TextField

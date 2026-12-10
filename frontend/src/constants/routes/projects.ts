@@ -1,7 +1,9 @@
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, redirect } from "@tanstack/react-router";
+import { createElement } from "react";
 import { MembersPage } from "../../views/projects/MembersPage";
 import { ProjectCreatePage } from "../../views/projects/ProjectCreatePage";
-import { ProjectEditPage } from "../../views/projects/ProjectEditPage";
+import { ProjectPlaceholderPage } from "../../views/projects/ProjectPlaceholderPage";
+import { ProjectSettingsPage } from "../../views/projects/ProjectSettingsPage";
 import { ProjectsPage } from "../../views/projects/ProjectsPage";
 import { paths } from "../paths";
 import { validatePage } from "./pagination";
@@ -10,7 +12,12 @@ import { root } from "./root";
 const projects = createRoute({
 	getParentRoute: () => root,
 	path: paths.projects,
-	validateSearch: validatePage,
+	validateSearch: (
+		search: Record<string, unknown>,
+	): { page?: number; archived?: boolean } => ({
+		...validatePage(search),
+		...(search.archived ? { archived: true } : {}),
+	}),
 	component: ProjectsPage,
 });
 
@@ -20,10 +27,25 @@ const newProject = createRoute({
 	component: ProjectCreatePage,
 });
 
-const editProject = createRoute({
+const project = createRoute({
 	getParentRoute: () => root,
 	path: paths.project,
-	component: ProjectEditPage,
+	beforeLoad: ({ params }) => {
+		throw redirect({ to: paths.projectBoard, params });
+	},
+});
+
+const placeholder = <Path extends string>(path: Path, settings = false) =>
+	createRoute({
+		getParentRoute: () => root,
+		path,
+		component: () => createElement(ProjectPlaceholderPage, { settings }),
+	});
+
+const projectSettings = createRoute({
+	getParentRoute: () => root,
+	path: paths.projectSettings,
+	component: ProjectSettingsPage,
 });
 
 const projectMembers = createRoute({
@@ -36,6 +58,13 @@ const projectMembers = createRoute({
 export const projectRoutes = [
 	projects,
 	newProject,
-	editProject,
+	project,
+	placeholder(paths.projectBoard),
+	placeholder(paths.projectList),
+	placeholder(paths.projectCalendar),
+	placeholder(paths.projectTimeline),
+	projectSettings,
 	projectMembers,
+	placeholder(paths.projectWorkflow, true),
+	placeholder(paths.projectLabels, true),
 ] as const;

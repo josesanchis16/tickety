@@ -23,6 +23,8 @@ class ProjectPermissionTest extends TestCase
         'add member' => ['POST', '/api/v1/projects/{project}/members'],
         'change member' => ['PATCH', '/api/v1/projects/{project}/members/{member}'],
         'remove member' => ['DELETE', '/api/v1/projects/{project}/members/{member}'],
+        'archive' => ['POST', '/api/v1/projects/{project}/archive'],
+        'unarchive' => ['DELETE', '/api/v1/projects/{project}/archive'],
         'ask to join' => ['POST', '/api/v1/projects/{project}/join-requests'],
         'list requests' => ['GET', '/api/v1/projects/{project}/join-requests'],
         'approve request' => ['POST', '/api/v1/projects/{project}/join-requests/{request}/approve'],
@@ -31,12 +33,12 @@ class ProjectPermissionTest extends TestCase
 
     /** Expected status per caller, in the order of ENDPOINTS. */
     private const MATRIX = [
-        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 403, 200, 204, 204],
-        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 403, 200, 204, 204],
-        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403],
-        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403],
-        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403],
-        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404],
+        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 200, 200, 403, 200, 204, 204],
+        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 200, 200, 403, 200, 204, 204],
+        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403],
+        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403],
+        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403],
+        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404],
     ];
 
     #[DataProvider('cells')]

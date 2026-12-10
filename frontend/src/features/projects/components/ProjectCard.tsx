@@ -10,7 +10,7 @@ export function ProjectCard({ project }: { project: Project }) {
 		<Link
 			to={paths.project}
 			params={{ projectId: String(project.id) }}
-			className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-5"
+			className="flex h-full flex-col gap-2 rounded-card border border-line bg-white p-5"
 		>
 			<span className="flex items-center gap-2.5">
 				<span

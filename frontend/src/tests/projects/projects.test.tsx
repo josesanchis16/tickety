@@ -50,13 +50,13 @@ test("creates a project and returns to the list without asking", async () => {
 test("asks before leaving with unsaved changes", async () => {
 	confirm.mockReturnValue(false);
 	fakeApi();
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	type("Name", "Renamed");
 	click("link", "Back");
 	await vi.waitFor(() => expect(confirm).toHaveBeenCalledTimes(1));
-	expect(window.location.pathname).toBe("/projects/1");
+	expect(window.location.pathname).toBe("/projects/1/settings");
 
 	click("button", "Sign out");
 	expect(confirm).toHaveBeenCalledTimes(2);
@@ -69,7 +69,7 @@ test("asks before leaving with unsaved changes", async () => {
 
 test("leaves an untouched form without asking", async () => {
 	fakeApi();
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	click("link", "Back");
@@ -80,11 +80,11 @@ test("leaves an untouched form without asking", async () => {
 
 test("saves changes", async () => {
 	const { calls } = fakeApi();
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	type("Name", "Renamed");
-	click("button", "Save");
+	click("button", "Save changes");
 
 	await heading("Projects");
 	expect(calls).toContain("PATCH /api/v1/projects/1");
@@ -109,7 +109,7 @@ test("explains a rejected field", async () => {
 
 test("deletes a project", async () => {
 	const { calls } = fakeApi();
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	click("button", "Delete project");
@@ -120,7 +120,7 @@ test("deletes a project", async () => {
 
 test("explains why a project with tasks stays", async () => {
 	fakeApi({ "DELETE /api/v1/projects/1": { status: 409 } });
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	click("button", "Delete project");

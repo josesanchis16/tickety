@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProjectArchiveController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectJoinRequestController;
 use App\Http\Controllers\ProjectMemberController;
@@ -8,6 +9,13 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     // A non-numeric id would reach PostgreSQL and fail with a 500 instead of a 404.
     Route::apiResource('projects', ProjectController::class)->whereNumber('project');
+
+    Route::post('projects/{project}/archive', [ProjectArchiveController::class, 'store'])
+        ->whereNumber('project')
+        ->name('projects.archive');
+    Route::delete('projects/{project}/archive', [ProjectArchiveController::class, 'destroy'])
+        ->whereNumber('project')
+        ->name('projects.unarchive');
 
     // scoped(): {member} is looked up among the project's members, so anyone else is a 404.
     Route::apiResource('projects.members', ProjectMemberController::class)

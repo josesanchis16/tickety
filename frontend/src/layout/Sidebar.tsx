@@ -16,7 +16,7 @@ export function Sidebar() {
 					<Link
 						key={to}
 						to={to}
-						className="flex items-center gap-2.5 rounded-lg p-2.5 hover:bg-ink-hover aria-[current=page]:bg-ink-hover aria-[current=page]:font-bold"
+						className="flex items-center gap-2.5 rounded-control p-2.5 hover:bg-ink-hover aria-[current=page]:bg-ink-hover aria-[current=page]:font-bold"
 					>
 						<Icon aria-hidden="true" className="size-5" />
 						{t(label)}

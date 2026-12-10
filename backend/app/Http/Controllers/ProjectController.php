@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Project\CreateProject;
 use App\Actions\Project\DeleteProject;
 use App\Actions\Project\UpdateProject;
+use App\Enums\ProjectStatus;
 use App\Http\Requests\Project\StoreProjectRequest;
 use App\Http\Requests\Project\UpdateProjectRequest;
 use App\Http\Resources\ProjectResource;
@@ -24,6 +25,7 @@ class ProjectController extends Controller
 
         $projects = Project::query()
             ->visibleTo($user)
+            ->where('status', $request->boolean('archived') ? '=' : '!=', ProjectStatus::Archived)
             ->with(['members' => fn ($members) => $members->whereKey($user->id)])
             ->orderBy('name')
             ->orderBy('id')

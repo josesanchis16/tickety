@@ -14,7 +14,7 @@ afterEach(() => {
 test("asks to join an internal project", async () => {
 	const answers = { "GET /api/v1/projects/1": { status: 200, body: joinable } };
 	const { calls } = fakeApi(answers);
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	// What the API says once the request is stored.
@@ -30,7 +30,7 @@ test.each([
 	["Reject", "DELETE /api/v1/projects/1/join-requests/7"],
 ])("a manager can %s a request", async (button, call) => {
 	const { calls } = fakeApi();
-	open("/projects/1/members");
+	open("/projects/1/settings/members");
 	await screen.findByText("Alan");
 
 	click("button", button);

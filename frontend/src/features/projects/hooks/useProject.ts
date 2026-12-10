@@ -5,6 +5,6 @@ export const useProject = (projectId: string) =>
 	useQuery({
 		queryKey: ["projects", "detail", projectId],
 		queryFn: () => getProject(projectId),
-		// The form copies the values once, so they must never come from an old cache.
-		gcTime: 0,
+		// Tabs show the cached project at once; forms wait for this refetch.
+		refetchOnMount: "always",
 	});

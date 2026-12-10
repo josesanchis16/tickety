@@ -9,7 +9,7 @@ type Variant = keyof typeof variants;
 
 /** Also for links that have to look like buttons. */
 export const buttonClass = (variant: Variant = "primary") =>
-	`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
+	`inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-control px-4 font-bold disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
 
 export function Button({
 	variant,

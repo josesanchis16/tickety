@@ -13,28 +13,49 @@ import { PageLayout } from "../../layout/PageLayout";
 
 export function ProjectsPage() {
 	const { t } = useTranslation();
-	const { page = 1 } = useSearch({ from: paths.projects });
+	const { page = 1, archived = false } = useSearch({ from: paths.projects });
 	const isAdmin = useUser().data?.role === UserRole.Admin;
 	const { data, error } = useQuery({
-		queryKey: ["projects", page],
-		queryFn: () => listProjects(page),
+		queryKey: ["projects", page, archived],
+		queryFn: () => listProjects(page, archived),
 	});
 
 	return (
 		<PageLayout
-			title={t("projects.title")}
-			crumbs={[{ label: t("projects.title") }]}
+			title={t(archived ? "archive.list" : "projects.title")}
+			crumbs={
+				archived
+					? [
+							{ label: t("projects.title"), to: paths.projects },
+							{ label: t("archive.list") },
+						]
+					: [{ label: t("projects.title") }]
+			}
+			backTo={archived ? paths.projects : undefined}
 			actions={
 				data &&
-				isAdmin && (
-					<Link to={paths.newProject} className={buttonClass()}>
-						{t("projects.new")}
-					</Link>
+				!archived && (
+					<>
+						<Link
+							to={paths.projects}
+							search={{ archived: true }}
+							className={buttonClass("secondary")}
+						>
+							{t("archive.link")}
+						</Link>
+						{isAdmin && (
+							<Link to={paths.newProject} className={buttonClass()}>
+								{t("projects.new")}
+							</Link>
+						)}
+					</>
 				)
 			}
 		>
 			{error && <p role="alert">{t(errorKey(error))}</p>}
-			{data?.data.length === 0 && <p>{t("projects.empty")}</p>}
+			{data?.data.length === 0 && (
+				<p>{t(archived ? "archive.empty" : "projects.empty")}</p>
+			)}
 			<ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
 				{data?.data.map((project) => (
 					<li key={project.id}>

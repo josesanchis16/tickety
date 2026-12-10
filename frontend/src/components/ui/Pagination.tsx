@@ -12,7 +12,13 @@ export function Pagination({ to, page, last }: Props) {
 	const link = (target: number, label: string) => (
 		<Link
 			to={to}
-			search={{ page: target } as LinkProps["search"]}
+			search={
+				// Keeps the other filters of the listing.
+				((current: object) => ({
+					...current,
+					page: target,
+				})) as unknown as LinkProps["search"]
+			}
 			className={buttonClass("secondary")}
 		>
 			{label}
