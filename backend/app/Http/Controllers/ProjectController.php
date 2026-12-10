@@ -22,14 +22,14 @@ class ProjectController extends Controller
 
         $user = $request->user();
 
-        return ProjectResource::collection(
-            Project::query()
-                ->visibleTo($user)
-                ->with(['members' => fn ($members) => $members->whereKey($user->id)])
-                ->orderBy('name')
-                ->orderBy('id')
-                ->paginate(),
-        );
+        $projects = Project::query()
+            ->visibleTo($user)
+            ->with(['members' => fn ($members) => $members->whereKey($user->id)])
+            ->orderBy('name')
+            ->orderBy('id')
+            ->paginate();
+
+        return ProjectResource::collection($projects);
     }
 
     public function show(Project $project): ProjectResource
@@ -41,12 +41,18 @@ class ProjectController extends Controller
 
     public function store(StoreProjectRequest $request, CreateProject $create): ProjectResource
     {
-        return new ProjectResource($create->handle($request->validated()));
+        $input = $request->validated();
+        $project = $create->handle($input);
+
+        return new ProjectResource($project);
     }
 
     public function update(UpdateProjectRequest $request, Project $project, UpdateProject $update): ProjectResource
     {
-        return new ProjectResource($update->handle($project, $request->validated()));
+        $input = $request->validated();
+        $project = $update->handle($project, $input);
+
+        return new ProjectResource($project);
     }
 
     public function destroy(Project $project, DeleteProject $delete): Response

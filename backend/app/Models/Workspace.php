@@ -14,6 +14,13 @@ class Workspace extends Model
      *
      * @return array<string, string>
      */
+    protected function casts(): array
+    {
+        return [
+            'week_starts_on' => 'integer',
+        ];
+    }
+
     /**
      * The installation's only workspace. Use this instead of first() so that
      * supporting several workspaces later means changing one method.
@@ -24,12 +31,5 @@ class Workspace extends Model
     {
         return static::query()->first()
             ?? throw new RuntimeException('Tickety is not installed. Run "php artisan tickety:install".');
-    }
-
-    protected function casts(): array
-    {
-        return [
-            'week_starts_on' => 'integer',
-        ];
     }
 }

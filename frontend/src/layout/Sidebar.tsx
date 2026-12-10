@@ -1,11 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { FolderKanban } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-/** One entry per section that exists. */
-const sections = [
-	{ to: "/projects", label: "projects.title", Icon: FolderKanban },
-] as const;
+import { sections } from "../constants/navigation";
 
 export function Sidebar() {
 	const { t } = useTranslation();
