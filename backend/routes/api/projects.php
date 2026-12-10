@@ -4,6 +4,7 @@ use App\Http\Controllers\ProjectArchiveController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectJoinRequestController;
 use App\Http\Controllers\ProjectMemberController;
+use App\Http\Controllers\WorkflowStatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
@@ -16,6 +17,10 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
     Route::delete('projects/{project}/archive', [ProjectArchiveController::class, 'destroy'])
         ->whereNumber('project')
         ->name('projects.unarchive');
+
+    Route::get('projects/{project}/statuses', [WorkflowStatusController::class, 'index'])
+        ->whereNumber('project')
+        ->name('projects.statuses.index');
 
     // scoped(): {member} is looked up among the project's members, so anyone else is a 404.
     Route::apiResource('projects.members', ProjectMemberController::class)

@@ -41,6 +41,12 @@ class Project extends Model
         return $this->hasMany(ProjectJoinRequest::class);
     }
 
+    /** @return HasMany<WorkflowStatus, $this> */
+    public function statuses(): HasMany
+    {
+        return $this->hasMany(WorkflowStatus::class)->orderBy('position')->orderBy('id');
+    }
+
     /** Eager load "members" filtered to this user to avoid one query per project in lists. */
     public function roleOf(User $user): ?ProjectRole
     {

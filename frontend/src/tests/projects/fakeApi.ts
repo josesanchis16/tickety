@@ -67,6 +67,10 @@ export function fakeApi(answers: Record<string, Answer> = {}) {
 			const meta = { current_page: 1, last_page: 1, total: 1 };
 			return Response.json({ data: [alan], meta });
 		}
+		if (call === "GET /api/v1/projects/1/statuses") {
+			const review = { id: 4, name: "In review", color: "#2f6db5" };
+			return Response.json({ data: [{ ...review, category: "in_progress" }] });
+		}
 		return new Response(null, { status: 204 });
 	});
 

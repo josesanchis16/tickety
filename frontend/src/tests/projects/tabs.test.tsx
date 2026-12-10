@@ -36,6 +36,15 @@ test("a project opens on its board, with the design's tabs", async () => {
 	expect(current()).not.toContain("General");
 });
 
+test("lists the statuses of the workflow", async () => {
+	fakeApi();
+	open("/projects/1/settings/workflow");
+
+	const name = await screen.findByText("In review");
+
+	expect(name.closest("li")?.textContent).toBe("In reviewIn progress");
+});
+
 test("archives a project", async () => {
 	const { calls } = fakeApi();
 	open("/projects/1/settings");

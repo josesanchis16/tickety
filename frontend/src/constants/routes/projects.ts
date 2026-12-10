@@ -5,6 +5,7 @@ import { ProjectCreatePage } from "../../views/projects/ProjectCreatePage";
 import { ProjectPlaceholderPage } from "../../views/projects/ProjectPlaceholderPage";
 import { ProjectSettingsPage } from "../../views/projects/ProjectSettingsPage";
 import { ProjectsPage } from "../../views/projects/ProjectsPage";
+import { WorkflowPage } from "../../views/projects/WorkflowPage";
 import { paths } from "../paths";
 import { validatePage } from "./pagination";
 import { root } from "./root";
@@ -55,6 +56,12 @@ const projectMembers = createRoute({
 	component: MembersPage,
 });
 
+const projectWorkflow = createRoute({
+	getParentRoute: () => root,
+	path: paths.projectWorkflow,
+	component: WorkflowPage,
+});
+
 export const projectRoutes = [
 	projects,
 	newProject,
@@ -65,6 +72,6 @@ export const projectRoutes = [
 	placeholder(paths.projectTimeline),
 	projectSettings,
 	projectMembers,
-	placeholder(paths.projectWorkflow, true),
+	projectWorkflow,
 	placeholder(paths.projectLabels, true),
 ] as const;

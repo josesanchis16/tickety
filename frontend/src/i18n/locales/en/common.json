@@ -118,5 +118,14 @@
 			"button": "Restore",
 			"confirm": "Restore this project?"
 		}
+	},
+	"workflow": {
+		"statuses": "Statuses",
+		"hint": "Each status belongs to a category, and reports use the category.",
+		"category": {
+			"todo": "To do",
+			"in_progress": "In progress",
+			"done": "Done"
+		}
 	}
 }
