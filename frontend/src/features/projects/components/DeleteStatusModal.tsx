@@ -40,7 +40,7 @@ export function DeleteStatusModal({ projectId, status, onClose }: Props) {
 				)}
 				<div className="flex justify-end gap-2">
 					<Button variant="secondary" onClick={onClose}>
-						{t("workflow.cancel")}
+						{t("layout.cancel")}
 					</Button>
 					<Button disabled={remove.isPending} onClick={() => remove.mutate()}>
 						{t("workflow.delete")}

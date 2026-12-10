@@ -1,19 +1,15 @@
 import { cleanup, screen } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import i18next from "../../i18n";
-import { click, open, type } from "../helpers";
+import { answer, click, open, type } from "../helpers";
 import { fakeApi } from "./fakeApi";
 
 const heading = (name: string) => screen.findByRole("heading", { name });
 const crumbs = () =>
 	screen.getByRole("navigation", { name: "Breadcrumb" }).textContent;
 
-let confirm: ReturnType<typeof vi.fn>;
-
 beforeAll(() => i18next.changeLanguage("en"));
 beforeEach(() => {
-	confirm = vi.fn(() => true);
-	vi.stubGlobal("confirm", confirm);
 	vi.stubGlobal("scrollTo", () => {});
 });
 afterEach(() => {
@@ -44,26 +40,25 @@ test("creates a project and returns to the list without asking", async () => {
 	await heading("Projects");
 	expect(calls).toContain("POST /api/v1/projects");
 	expect(bodies[0]).toMatchObject({ name: "Mobile", key: "MOB" });
-	expect(confirm).not.toHaveBeenCalled();
+	expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 test("asks before leaving with unsaved changes", async () => {
-	confirm.mockReturnValue(false);
 	fakeApi();
 	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	type("Name", "Renamed");
 	click("link", "Back");
-	await vi.waitFor(() => expect(confirm).toHaveBeenCalledTimes(1));
+	await answer("Unsaved changes", "Cancel");
 	expect(window.location.pathname).toBe("/projects/1/settings");
 
 	click("button", "Sign out");
-	expect(confirm).toHaveBeenCalledTimes(2);
+	await answer("Unsaved changes", "Cancel");
 	expect(screen.getByDisplayValue("Renamed")).toBeDefined();
 
-	confirm.mockReturnValue(true);
 	click("link", "Back");
+	await answer("Unsaved changes", "Leave");
 	await heading("Projects");
 });
 
@@ -75,7 +70,7 @@ test("leaves an untouched form without asking", async () => {
 	click("link", "Back");
 
 	await heading("Projects");
-	expect(confirm).not.toHaveBeenCalled();
+	expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 test("saves changes", async () => {
@@ -88,7 +83,7 @@ test("saves changes", async () => {
 
 	await heading("Projects");
 	expect(calls).toContain("PATCH /api/v1/projects/1");
-	expect(confirm).not.toHaveBeenCalled();
+	expect(screen.queryByRole("dialog")).toBeNull();
 });
 
 test("explains a rejected field", async () => {
@@ -113,6 +108,7 @@ test("deletes a project", async () => {
 	await screen.findByDisplayValue("Website");
 
 	click("button", "Delete project");
+	await answer("Delete project", "Delete project");
 
 	await heading("Projects");
 	expect(calls).toContain("DELETE /api/v1/projects/1");
@@ -124,6 +120,7 @@ test("explains why a project with tasks stays", async () => {
 	await screen.findByDisplayValue("Website");
 
 	click("button", "Delete project");
+	await answer("Delete project", "Delete project");
 
 	expect(await screen.findByText(/Archive it instead/)).toBeDefined();
 });

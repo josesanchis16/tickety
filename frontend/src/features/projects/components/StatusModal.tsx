@@ -7,6 +7,7 @@ import { TextField } from "../../../components/ui/TextField";
 import { StatusCategory } from "../../../constants/enums/status";
 import { ModalLayout } from "../../../layout/ModalLayout";
 import { ApiError } from "../../../lib/api";
+import { confirmDiscard } from "../../../lib/confirm";
 import { useDirtyForm } from "../../../lib/unsavedChanges";
 import type { StatusValues, WorkflowStatus } from "../../../types/status";
 import { errorKey } from "../api/errorKey";
@@ -40,8 +41,8 @@ export function StatusModal({ projectId, status, onClose }: Props) {
 	});
 	const rejected = save.error instanceof ApiError ? save.error.fields : [];
 
-	function cancel() {
-		if (!formState.isDirty || window.confirm(t("layout.unsaved"))) onClose();
+	async function cancel() {
+		if (await confirmDiscard()) onClose();
 	}
 
 	return (
@@ -89,7 +90,7 @@ export function StatusModal({ projectId, status, onClose }: Props) {
 				)}
 				<div className="flex justify-end gap-2">
 					<Button variant="secondary" onClick={cancel}>
-						{t("workflow.cancel")}
+						{t("layout.cancel")}
 					</Button>
 					<Button type="submit" disabled={save.isPending}>
 						{t("projects.save")}

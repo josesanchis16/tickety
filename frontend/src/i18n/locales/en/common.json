@@ -16,7 +16,10 @@
 		"back": "Back",
 		"unsaved": "You have unsaved changes. Leave and lose them?",
 		"notFound": "Page not found",
-		"close": "Close"
+		"close": "Close",
+		"cancel": "Cancel",
+		"unsavedTitle": "Unsaved changes",
+		"leave": "Leave"
 	},
 	"projects": {
 		"title": "Projects",
@@ -80,7 +83,8 @@
 			"member": "Member",
 			"viewer": "Viewer"
 		},
-		"member": "Member"
+		"member": "Member",
+		"removeTitle": "Remove member"
 	},
 	"joinRequests": {
 		"title": "Requests to join",
@@ -129,7 +133,6 @@
 			"done": "Done"
 		},
 		"add": "Add status",
-		"cancel": "Cancel",
 		"delete": "Delete status",
 		"deleteName": "Delete {{name}}",
 		"edit": "Edit {{name}}",

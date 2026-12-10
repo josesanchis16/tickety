@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import i18next from "../../i18n";
-import { click, open, type } from "../helpers";
+import { answer, click, open, type } from "../helpers";
 import { fakeApi, readOnly } from "./fakeApi";
 
 const url = "/api/v1/projects/1/statuses";
@@ -10,12 +10,8 @@ const openWorkflow = async () => {
 	await screen.findByText("In review");
 };
 
-let confirm: ReturnType<typeof vi.fn>;
-
 beforeAll(() => i18next.changeLanguage("en"));
 beforeEach(() => {
-	confirm = vi.fn(() => true);
-	vi.stubGlobal("confirm", confirm);
 	vi.stubGlobal("scrollTo", () => {});
 });
 afterEach(() => {
@@ -42,19 +38,18 @@ test("adds and edits a status", async () => {
 });
 
 test("asks before closing a modal with unsaved changes", async () => {
-	confirm.mockReturnValue(false);
 	fakeApi();
 	await openWorkflow();
 
 	click("button", "Edit Done");
 	type("Name", "Shipped");
 	click("button", "Close");
-	expect(confirm).toHaveBeenCalled();
+	await answer("Unsaved changes", "Cancel");
 	expect(screen.getByDisplayValue("Shipped")).toBeDefined();
 
-	confirm.mockReturnValue(true);
 	click("button", "Cancel");
-	expect(screen.queryByRole("dialog")).toBeNull();
+	await answer("Unsaved changes", "Leave");
+	await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
 test("explains why the last status of a category stays", async () => {

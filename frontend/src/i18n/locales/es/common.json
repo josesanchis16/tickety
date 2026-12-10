@@ -16,7 +16,10 @@
 		"back": "Atrás",
 		"unsaved": "Tienes cambios sin guardar. ¿Salir y perderlos?",
 		"notFound": "Página no encontrada",
-		"close": "Cerrar"
+		"close": "Cerrar",
+		"cancel": "Cancelar",
+		"unsavedTitle": "Cambios sin guardar",
+		"leave": "Salir"
 	},
 	"projects": {
 		"title": "Proyectos",
@@ -80,7 +83,8 @@
 			"member": "Miembro",
 			"viewer": "Observador"
 		},
-		"member": "Miembro"
+		"member": "Miembro",
+		"removeTitle": "Retirar miembro"
 	},
 	"joinRequests": {
 		"title": "Solicitudes para unirse",
@@ -129,7 +133,6 @@
 			"done": "Hecho"
 		},
 		"add": "Añadir estado",
-		"cancel": "Cancelar",
 		"delete": "Borrar estado",
 		"deleteName": "Borrar {{name}}",
 		"edit": "Editar {{name}}",
