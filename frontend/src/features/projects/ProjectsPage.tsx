@@ -3,6 +3,8 @@ import { Link, useSearch } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { buttonClass } from "../../components/ui/Button";
 import { PageHeader } from "../../components/ui/PageHeader";
+import { Pagination } from "../../components/ui/Pagination";
+import { useUser } from "../auth/useAuth";
 import { listProjects } from "./api";
 import { errorKey } from "./errorKey";
 import { ProjectCard } from "./ProjectCard";
@@ -10,6 +12,7 @@ import { ProjectCard } from "./ProjectCard";
 export function ProjectsPage() {
 	const { t } = useTranslation();
 	const { page = 1 } = useSearch({ from: "/projects" });
+	const isAdmin = useUser().data?.role === "admin";
 	const { data, error } = useQuery({
 		queryKey: ["projects", page],
 		queryFn: () => listProjects(page),
@@ -21,7 +24,8 @@ export function ProjectsPage() {
 				title={t("projects.title")}
 				crumbs={[{ label: t("projects.title") }]}
 				actions={
-					data && (
+					data &&
+					isAdmin && (
 						<Link to="/projects/new" className={buttonClass()}>
 							{t("projects.new")}
 						</Link>
@@ -37,31 +41,8 @@ export function ProjectsPage() {
 					</li>
 				))}
 			</ul>
-			{data && data.meta.last_page > 1 && (
-				<nav
-					aria-label={t("projects.pagination")}
-					className="flex items-center gap-3"
-				>
-					{page > 1 && (
-						<Link
-							to="/projects"
-							search={{ page: page - 1 }}
-							className={buttonClass("secondary")}
-						>
-							{t("projects.previous")}
-						</Link>
-					)}
-					<span>{t("projects.page", { page, last: data.meta.last_page })}</span>
-					{page < data.meta.last_page && (
-						<Link
-							to="/projects"
-							search={{ page: page + 1 }}
-							className={buttonClass("secondary")}
-						>
-							{t("projects.next")}
-						</Link>
-					)}
-				</nav>
+			{data && (
+				<Pagination to="/projects" page={page} last={data.meta.last_page} />
 			)}
 		</>
 	);

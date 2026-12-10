@@ -25,11 +25,7 @@
 		"save": "Save",
 		"delete": "Delete project",
 		"confirmDelete": "Delete this project? This cannot be undone.",
-		"pagination": "Pagination",
-		"previous": "Previous",
-		"next": "Next",
-		"page": "Page {{page}} of {{last}}",
-		"forbidden": "Only administrators can manage projects.",
+		"forbidden": "You do not have permission to do this.",
 		"missing": "This project does not exist.",
 		"hasTasks": "A project with tasks cannot be deleted. Archive it instead.",
 		"status": {
@@ -46,13 +42,40 @@
 			"due_on": "Due date",
 			"client": "Client",
 			"status": "Status",
-			"default_rate": "Hourly rate"
+			"default_rate": "Hourly rate",
+			"visibility": "Visibility"
 		},
 		"invalid": {
 			"form": "Check the highlighted fields.",
 			"value": "This value is not valid.",
 			"key": "2 to 6 letters, not used by another project. It cannot change once the project has tasks.",
 			"due_on": "The due date cannot be before the start date."
+		},
+		"visibility": {
+			"private": "Private (members only)",
+			"internal": "Internal (everyone can see it)"
+		}
+	},
+	"pagination": {
+		"label": "Pagination",
+		"previous": "Previous",
+		"next": "Next",
+		"page": "Page {{page}} of {{last}}"
+	},
+	"members": {
+		"title": "Members",
+		"add": "Add member",
+		"remove": "Remove",
+		"empty": "This project has no members yet.",
+		"email": "Email",
+		"roleLabel": "Role",
+		"roleOf": "Role of {{name}}",
+		"confirmRemove": "Remove {{name}} from this project?",
+		"rejected": "No user has this email, or they are already a member.",
+		"role": {
+			"manager": "Manager",
+			"member": "Member",
+			"viewer": "Viewer"
 		}
 	}
 }

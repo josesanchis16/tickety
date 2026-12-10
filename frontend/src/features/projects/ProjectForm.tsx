@@ -5,7 +5,12 @@ import { SelectField } from "../../components/ui/SelectField";
 import { TextAreaField } from "../../components/ui/TextAreaField";
 import { TextField } from "../../components/ui/TextField";
 import { useDirtyForm } from "../../lib/unsavedChanges";
-import { type Project, type ProjectValues, statuses } from "./api";
+import {
+	type Project,
+	type ProjectValues,
+	statuses,
+	visibilities,
+} from "./api";
 import { errorKey } from "./errorKey";
 import { useProjectMutations } from "./useProjectMutations";
 
@@ -18,6 +23,7 @@ const toValues = (project?: Project): ProjectValues => ({
 	due_on: project?.due_on ?? "",
 	client: project?.client ?? "",
 	status: project?.status ?? "active",
+	visibility: project?.visibility ?? "private",
 	default_rate: project?.default_rate ?? "",
 });
 
@@ -27,6 +33,7 @@ export function ProjectForm({ project }: { project?: Project }) {
 		defaultValues: toValues(project),
 	});
 	useDirtyForm(formState.isDirty);
+	const canEdit = project?.can.update ?? true;
 	const { save, remove } = useProjectMutations(project?.id, (field) =>
 		setError(field, { type: "server" }),
 	);
@@ -47,38 +54,57 @@ export function ProjectForm({ project }: { project?: Project }) {
 			onSubmit={handleSubmit((values) => save.mutate(values))}
 			className="grid max-w-2xl gap-4 rounded-2xl border border-line bg-white p-5 sm:grid-cols-2"
 		>
-			<TextField {...field("name")} required maxLength={255} />
-			<TextField
-				{...field("key")}
-				required
-				pattern="[A-Za-z]{2,6}"
-				title={t("projects.invalid.key")}
-			/>
-			<div className="sm:col-span-2">
-				<TextAreaField {...field("description")} maxLength={10000} />
-			</div>
-			<TextField {...field("client")} maxLength={255} />
-			<SelectField {...field("status")}>
-				{statuses.map((status) => (
-					<option key={status} value={status}>
-						{t(`projects.status.${status}`)}
-					</option>
-				))}
-			</SelectField>
-			<TextField {...field("starts_on")} type="date" />
-			<TextField {...field("due_on")} type="date" />
-			<TextField {...field("default_rate")} type="number" min="0" step="0.01" />
-			<TextField {...field("color")} type="color" />
+			{/* "contents" keeps the fields in the form's grid. */}
+			<fieldset disabled={!canEdit} className="contents">
+				<TextField {...field("name")} required maxLength={255} />
+				<TextField
+					{...field("key")}
+					required
+					pattern="[A-Za-z]{2,6}"
+					title={t("projects.invalid.key")}
+				/>
+				<div className="sm:col-span-2">
+					<TextAreaField {...field("description")} maxLength={10000} />
+				</div>
+				<TextField {...field("client")} maxLength={255} />
+				<SelectField {...field("status")}>
+					{statuses.map((status) => (
+						<option key={status} value={status}>
+							{t(`projects.status.${status}`)}
+						</option>
+					))}
+				</SelectField>
+				<TextField {...field("starts_on")} type="date" />
+				<TextField {...field("due_on")} type="date" />
+				<SelectField {...field("visibility")}>
+					{visibilities.map((visibility) => (
+						<option key={visibility} value={visibility}>
+							{t(`projects.visibility.${visibility}`)}
+						</option>
+					))}
+				</SelectField>
+				{canEdit && (
+					<TextField
+						{...field("default_rate")}
+						type="number"
+						min="0"
+						step="0.01"
+					/>
+				)}
+				<TextField {...field("color")} type="color" />
+			</fieldset>
 			{failure && (
 				<p role="alert" className="text-accent sm:col-span-2">
 					{t(errorKey(failure))}
 				</p>
 			)}
 			<div className="flex flex-wrap justify-between gap-3 sm:col-span-2">
-				<Button type="submit" disabled={pending}>
-					{t("projects.save")}
-				</Button>
-				{project && (
+				{canEdit && (
+					<Button type="submit" disabled={pending}>
+						{t("projects.save")}
+					</Button>
+				)}
+				{project?.can.delete && (
 					<Button
 						variant="secondary"
 						disabled={pending}

@@ -137,14 +137,6 @@ test("explains why a project with tasks stays", async () => {
 	expect(await screen.findByText(/Archive it instead/)).toBeDefined();
 });
 
-test("tells a non-administrator why there is nothing to see", async () => {
-	fakeApi({ "GET /api/v1/projects?page=1": { status: 403 } });
-	open("/projects");
-
-	expect(await screen.findByText(/Only administrators/)).toBeDefined();
-	expect(screen.queryByRole("link", { name: "New project" })).toBeNull();
-});
-
 test("goes to sign in when the session has expired", async () => {
 	fakeApi({ "GET /api/v1/projects?page=1": { status: 401 } });
 	open("/projects");

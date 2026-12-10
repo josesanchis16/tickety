@@ -71,6 +71,18 @@ class ProjectMemberTest extends TestCase
             ->assertJsonPath('data.1.default_rate', '20.00');
     }
 
+    public function test_the_answers_say_what_the_caller_can_do(): void
+    {
+        $user = User::factory()->create();
+        $project = Project::factory()->create();
+        $project->members()->attach($user, ['role' => 'manager']);
+        $this->actingAs($user->fresh());
+
+        $this->getJson('/api/auth/me')->assertJsonPath('data.role', 'user');
+        $this->getJson("/api/v1/projects/{$project->id}")
+            ->assertJsonPath('data.can', ['update' => true, 'delete' => false]);
+    }
+
     public function test_only_managers_see_emails(): void
     {
         $user = User::factory()->create();
