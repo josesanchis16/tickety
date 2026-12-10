@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { Avatar } from "../../../components/ui/Avatar";
 import { Button } from "../../../components/ui/Button";
 import { controlClass } from "../../../components/ui/Field";
 import type { ProjectRole } from "../../../constants/enums/member";
@@ -27,13 +28,18 @@ export function MemberRow({ projectId, member, canEdit }: Props) {
 	const failure = change.error ?? remove.error;
 
 	return (
-		<li className="flex flex-wrap items-center gap-3 p-4">
-			<span className="mr-auto flex flex-col">
-				<b>{member.name}</b>
-				<span className="text-sm text-muted">{member.email}</span>
-			</span>
-			{canEdit ? (
-				<>
+		<tr className="border-t border-line">
+			<td className="px-4 py-3">
+				<span className="flex items-center gap-2.5">
+					<Avatar name={member.name} />
+					<span className="flex flex-col">
+						<b className="text-sm">{member.name}</b>
+						<span className="text-sm text-muted">{member.email}</span>
+					</span>
+				</span>
+			</td>
+			<td className="px-4 py-3">
+				{canEdit ? (
 					<select
 						aria-label={t("members.roleOf", { name: member.name })}
 						value={member.role}
@@ -45,6 +51,12 @@ export function MemberRow({ projectId, member, canEdit }: Props) {
 					>
 						<RoleOptions />
 					</select>
+				) : (
+					t(`members.role.${member.role}`)
+				)}
+			</td>
+			<td className="px-4 py-3 text-right">
+				{canEdit && (
 					<Button
 						variant="secondary"
 						disabled={pending}
@@ -55,15 +67,13 @@ export function MemberRow({ projectId, member, canEdit }: Props) {
 					>
 						{t("members.remove")}
 					</Button>
-				</>
-			) : (
-				<span>{t(`members.role.${member.role}`)}</span>
-			)}
-			{failure && (
-				<p role="alert" className="w-full text-accent">
-					{t(errorKey(failure))}
-				</p>
-			)}
-		</li>
+				)}
+				{failure && (
+					<p role="alert" className="text-accent">
+						{t(errorKey(failure))}
+					</p>
+				)}
+			</td>
+		</tr>
 	);
 }

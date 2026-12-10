@@ -19,7 +19,7 @@ export function JoinRequests({ projectId }: { projectId: string }) {
 	return (
 		<section className="flex max-w-2xl flex-col gap-3">
 			<h2 className="text-xl font-bold">{t("joinRequests.title")}</h2>
-			<ul className="divide-y divide-line rounded-2xl border border-line bg-white">
+			<ul className="divide-y divide-line rounded-card border border-line bg-white">
 				{data.data.map((request) => (
 					<JoinRequestRow
 						key={request.id}

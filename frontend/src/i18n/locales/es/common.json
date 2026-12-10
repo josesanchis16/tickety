@@ -54,7 +54,9 @@
 		"visibility": {
 			"private": "Privado (solo miembros)",
 			"internal": "Interno (lo ve todo el mundo)"
-		}
+		},
+		"saveChanges": "Guardar cambios",
+		"deleteDescription": "Solo se puede borrar un proyecto sin tareas. No se puede deshacer."
 	},
 	"pagination": {
 		"label": "Paginación",
@@ -76,7 +78,8 @@
 			"manager": "Manager",
 			"member": "Miembro",
 			"viewer": "Observador"
-		}
+		},
+		"member": "Miembro"
 	},
 	"joinRequests": {
 		"title": "Solicitudes para unirse",
@@ -84,5 +87,36 @@
 		"sent": "Solicitud enviada",
 		"approve": "Aprobar",
 		"reject": "Rechazar"
+	},
+	"tabs": {
+		"project": "Secciones del proyecto",
+		"board": "Tablero",
+		"list": "Lista",
+		"calendar": "Calendario",
+		"timeline": "Cronograma",
+		"settings": "Ajustes",
+		"general": "General",
+		"members": "Miembros y tarifas",
+		"workflow": "Flujo",
+		"labels": "Etiquetas",
+		"empty": "Esta sección todavía no está disponible."
+	},
+	"archive": {
+		"link": "Archivados",
+		"list": "Proyectos archivados",
+		"empty": "No hay proyectos archivados.",
+		"notice": "Este proyecto está archivado: es de solo lectura.",
+		"archive": {
+			"title": "Archivar proyecto",
+			"description": "Se oculta de los listados; los datos se conservan y se puede recuperar.",
+			"button": "Archivar",
+			"confirm": "¿Archivar este proyecto? Quedará de solo lectura."
+		},
+		"unarchive": {
+			"title": "Recuperar proyecto",
+			"description": "Vuelve al listado como activo y se puede editar de nuevo.",
+			"button": "Desarchivar",
+			"confirm": "¿Recuperar este proyecto?"
+		}
 	}
 }

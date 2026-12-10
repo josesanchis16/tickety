@@ -13,9 +13,19 @@ type Props = {
 	/** Where the back button goes. Every secondary screen sets it. */
 	backTo?: LinkProps["to"];
 	actions?: ReactNode;
+	/** Color of the thing the screen is about: drawn before a smaller title. */
+	marker?: string;
+	meta?: string;
 };
 
-export function PageHeader({ title, crumbs, backTo, actions }: Props) {
+export function PageHeader({
+	title,
+	crumbs,
+	backTo,
+	actions,
+	marker,
+	meta,
+}: Props) {
 	const { t } = useTranslation();
 
 	return (
@@ -43,7 +53,19 @@ export function PageHeader({ title, crumbs, backTo, actions }: Props) {
 						{t("layout.back")}
 					</Link>
 				)}
-				<h1 className="mr-auto text-3xl font-bold">{title}</h1>
+				<div className="mr-auto flex items-center gap-2.5">
+					{marker && (
+						<span
+							aria-hidden="true"
+							className="size-3 shrink-0 rounded-sm"
+							style={{ backgroundColor: marker }}
+						/>
+					)}
+					<h1 className={`font-bold ${marker ? "text-xl" : "text-[28px]"}`}>
+						{title}
+					</h1>
+					{meta && <span className="text-sm text-muted">{meta}</span>}
+				</div>
 				{actions}
 			</div>
 		</header>

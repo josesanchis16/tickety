@@ -19,7 +19,7 @@ afterEach(() => {
 
 test("adds, changes and removes members", async () => {
 	const { calls, bodies } = fakeApi();
-	open("/projects/1/members");
+	open("/projects/1/settings/members");
 	await screen.findByText("Grace");
 
 	type("Email", "alan@x.test");
@@ -45,7 +45,7 @@ test("adds, changes and removes members", async () => {
 test("explains a rejected email and asks before leaving", async () => {
 	confirm.mockReturnValue(false);
 	fakeApi({ "POST /api/v1/projects/1/members": { status: 422 } });
-	open("/projects/1/members");
+	open("/projects/1/settings/members");
 	await screen.findByText("Grace");
 
 	type("Email", "nobody@x.test");
@@ -54,25 +54,24 @@ test("explains a rejected email and asks before leaving", async () => {
 
 	click("link", "Back");
 	await vi.waitFor(() => expect(confirm).toHaveBeenCalled());
-	expect(window.location.pathname).toBe("/projects/1/members");
+	expect(window.location.pathname).toBe("/projects/1/settings/members");
 
 	confirm.mockReturnValue(true);
 	click("link", "Back");
-	await screen.findByDisplayValue("Website");
-	expect(window.location.pathname).toBe("/projects/1");
+	await vi.waitFor(() => expect(window.location.pathname).toBe("/projects"));
 });
 
 test("is read only for someone who cannot edit", async () => {
 	const answers = { "GET /api/v1/projects/1": { status: 200, body: readOnly } };
 	fakeApi(answers);
-	open("/projects/1");
+	open("/projects/1/settings");
 	await screen.findByDisplayValue("Website");
 
 	expect(screen.getByLabelText("Name").matches(":disabled")).toBe(true);
-	expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+	expect(screen.queryByRole("button", { name: "Save changes" })).toBeNull();
 	expect(screen.queryByRole("button", { name: "Delete project" })).toBeNull();
 
-	click("link", "Members");
+	click("link", "Members & rates");
 	await screen.findByText("Grace");
 	expect(screen.queryByRole("button", { name: "Add member" })).toBeNull();
 	expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();

@@ -54,7 +54,9 @@
 		"visibility": {
 			"private": "Private (members only)",
 			"internal": "Internal (everyone can see it)"
-		}
+		},
+		"saveChanges": "Save changes",
+		"deleteDescription": "Only a project without tasks can be deleted. This cannot be undone."
 	},
 	"pagination": {
 		"label": "Pagination",
@@ -76,7 +78,8 @@
 			"manager": "Manager",
 			"member": "Member",
 			"viewer": "Viewer"
-		}
+		},
+		"member": "Member"
 	},
 	"joinRequests": {
 		"title": "Requests to join",
@@ -84,5 +87,36 @@
 		"sent": "Request sent",
 		"approve": "Approve",
 		"reject": "Reject"
+	},
+	"tabs": {
+		"project": "Project sections",
+		"board": "Board",
+		"list": "List",
+		"calendar": "Calendar",
+		"timeline": "Timeline",
+		"settings": "Settings",
+		"general": "General",
+		"members": "Members & rates",
+		"workflow": "Workflow",
+		"labels": "Labels",
+		"empty": "This section is not available yet."
+	},
+	"archive": {
+		"link": "Archived",
+		"list": "Archived projects",
+		"empty": "There are no archived projects.",
+		"notice": "This project is archived: it is read only.",
+		"archive": {
+			"title": "Archive project",
+			"description": "Hidden from lists; data is kept and can be restored.",
+			"button": "Archive",
+			"confirm": "Archive this project? It becomes read only."
+		},
+		"unarchive": {
+			"title": "Restore project",
+			"description": "It goes back to the list as active and can be edited again.",
+			"button": "Restore",
+			"confirm": "Restore this project?"
+		}
 	}
 }

@@ -16,4 +16,9 @@
 	--color-brand: #ff5a3c;
 	/* Darker than the brand red so that white text passes WCAG AA. */
 	--color-accent: #c23b20;
+	--color-badge: #e4e8ee;
+	/* Cards that hold a destructive action. */
+	--color-danger-line: #e5b4ac;
+	--radius-card: 14px;
+	--radius-control: 10px;
 }

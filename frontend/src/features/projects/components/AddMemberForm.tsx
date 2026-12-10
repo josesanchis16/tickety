@@ -31,7 +31,7 @@ export function AddMemberForm({ projectId }: { projectId: string }) {
 	return (
 		<form
 			onSubmit={handleSubmit((values) => add.mutate(values))}
-			className="flex max-w-2xl flex-wrap items-end gap-3 rounded-2xl border border-line bg-white p-5"
+			className="flex flex-wrap items-end gap-3"
 		>
 			<TextField
 				{...register("email")}

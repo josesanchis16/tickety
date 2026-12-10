@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Enums\ProjectRole;
+use App\Enums\ProjectStatus;
 use App\Enums\ProjectVisibility;
 use App\Enums\UserRole;
 use App\Models\Project;
@@ -28,18 +29,29 @@ class ProjectPolicy
         return $user->role === UserRole::Admin;
     }
 
-    /** Settings and members. */
-    public function update(User $user, Project $project): Response
+    /** Admins and managers: archive, restore and see rates and emails, even when archived. */
+    public function manage(User $user, Project $project): Response
     {
         $allowed = $user->role === UserRole::Admin || $project->roleOf($user) === ProjectRole::Manager;
 
         return $allowed ? Response::allow() : $this->deny($user, $project);
     }
 
+    /** Settings and members. An archived project is read only for everyone. */
+    public function update(User $user, Project $project): Response
+    {
+        $response = $this->manage($user, $project);
+
+        return $response->allowed() && $project->status === ProjectStatus::Archived
+            ? Response::deny('The project is archived.')
+            : $response;
+    }
+
     /** Asking to join. Admins already reach everything. */
     public function join(User $user, Project $project): Response
     {
         $allowed = $user->role !== UserRole::Admin
+            && $project->status !== ProjectStatus::Archived
             && $project->visibility === ProjectVisibility::Internal
             && $project->roleOf($user) === null;
 

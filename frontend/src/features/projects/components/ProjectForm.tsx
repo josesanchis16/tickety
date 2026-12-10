@@ -1,9 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../components/ui/Button";
-import { SelectField } from "../../../components/ui/SelectField";
-import { TextAreaField } from "../../../components/ui/TextAreaField";
-import { TextField } from "../../../components/ui/TextField";
 import {
 	ProjectStatus,
 	ProjectVisibility,
@@ -12,6 +9,7 @@ import { useDirtyForm } from "../../../lib/unsavedChanges";
 import type { Project, ProjectValues } from "../../../types/project";
 import { errorKey } from "../api/errorKey";
 import { useProjectMutations } from "../hooks/useProjectMutations";
+import { ProjectFields } from "./ProjectFields";
 
 const toValues = (project?: Project): ProjectValues => ({
 	name: project?.name ?? "",
@@ -26,99 +24,51 @@ const toValues = (project?: Project): ProjectValues => ({
 	default_rate: project?.default_rate ?? "",
 });
 
-export function ProjectForm({ project }: { project?: Project }) {
+/** With a `heading`, the save button sits next to it instead of in the card. */
+type Props = { project?: Project; heading?: string };
+
+export function ProjectForm({ project, heading }: Props) {
 	const { t } = useTranslation();
 	const { register, handleSubmit, setError, formState } = useForm({
 		defaultValues: toValues(project),
 	});
 	useDirtyForm(formState.isDirty);
 	const canEdit = project?.can.update ?? true;
-	const { save, remove } = useProjectMutations(project?.id, (field) =>
+	const { save } = useProjectMutations(project?.id, (field) =>
 		setError(field, { type: "server" }),
 	);
-	const pending = save.isPending || remove.isPending;
-	const failure = save.error ?? remove.error;
 
-	// The API answers in English, so each field has its own translated message.
-	const field = (name: keyof ProjectValues) => ({
-		...register(name),
-		label: t(`projects.fields.${name}`),
-		error: formState.errors[name]
-			? t(
-					name === "key" || name === "due_on"
-						? `projects.invalid.${name}`
-						: "projects.invalid.value",
-				)
-			: undefined,
-	});
+	const submit = canEdit && (
+		<Button type="submit" disabled={save.isPending}>
+			{t(heading ? "projects.saveChanges" : "projects.save")}
+		</Button>
+	);
 
 	return (
 		<form
 			onSubmit={handleSubmit((values) => save.mutate(values))}
-			className="grid max-w-2xl gap-4 rounded-2xl border border-line bg-white p-5 sm:grid-cols-2"
+			className="flex flex-col gap-4"
 		>
-			{/* "contents" keeps the fields in the form's grid. */}
-			<fieldset disabled={!canEdit} className="contents">
-				<TextField {...field("name")} required maxLength={255} />
-				<TextField
-					{...field("key")}
-					required
-					pattern="[A-Za-z]{2,6}"
-					title={t("projects.invalid.key")}
-				/>
-				<div className="sm:col-span-2">
-					<TextAreaField {...field("description")} maxLength={10000} />
+			{heading && (
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<h2 className="text-[28px] font-bold">{heading}</h2>
+					{submit}
 				</div>
-				<TextField {...field("client")} maxLength={255} />
-				<SelectField {...field("status")}>
-					{Object.values(ProjectStatus).map((status) => (
-						<option key={status} value={status}>
-							{t(`projects.status.${status}`)}
-						</option>
-					))}
-				</SelectField>
-				<TextField {...field("starts_on")} type="date" />
-				<TextField {...field("due_on")} type="date" />
-				<SelectField {...field("visibility")}>
-					{Object.values(ProjectVisibility).map((visibility) => (
-						<option key={visibility} value={visibility}>
-							{t(`projects.visibility.${visibility}`)}
-						</option>
-					))}
-				</SelectField>
-				{canEdit && (
-					<TextField
-						{...field("default_rate")}
-						type="number"
-						min="0"
-						step="0.01"
-					/>
-				)}
-				<TextField {...field("color")} type="color" />
-			</fieldset>
-			{failure && (
-				<p role="alert" className="text-accent sm:col-span-2">
-					{t(errorKey(failure))}
-				</p>
 			)}
-			<div className="flex flex-wrap justify-between gap-3 sm:col-span-2">
-				{canEdit && (
-					<Button type="submit" disabled={pending}>
-						{t("projects.save")}
-					</Button>
+			<div className="flex max-w-[640px] flex-col gap-3.5 rounded-card border border-line bg-white p-5">
+				<fieldset disabled={!canEdit} className="contents">
+					<ProjectFields
+						project={project}
+						register={register}
+						rejected={formState.errors}
+					/>
+				</fieldset>
+				{save.error && (
+					<p role="alert" className="text-accent">
+						{t(errorKey(save.error))}
+					</p>
 				)}
-				{project?.can.delete && (
-					<Button
-						variant="secondary"
-						disabled={pending}
-						onClick={() => {
-							if (window.confirm(t("projects.confirmDelete")))
-								remove.mutate(project.id);
-						}}
-					>
-						{t("projects.delete")}
-					</Button>
-				)}
+				{!heading && <div>{submit}</div>}
 			</div>
 		</form>
 	);

@@ -38,7 +38,8 @@ class StoreProjectRequest extends FormRequest
                 ...(filled($this->validationData()['starts_on'] ?? null) ? ['after_or_equal:starts_on'] : []),
             ],
             'client' => ['nullable', 'string', 'max:255'],
-            'status' => ['sometimes', Rule::enum(ProjectStatus::class)],
+            // Archiving has its own endpoint.
+            'status' => ['sometimes', Rule::enum(ProjectStatus::class)->except(ProjectStatus::Archived)],
             'visibility' => ['sometimes', Rule::enum(ProjectVisibility::class)],
             'default_rate' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
         ];

@@ -18,7 +18,7 @@ class ProjectMemberResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'email' => $this->when($request->user()->can('update', $request->route('project')), $this->email),
+            'email' => $this->when($request->user()->can('manage', $request->route('project')), $this->email),
             'role' => $this->pivot->role,
         ];
     }

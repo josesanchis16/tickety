@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type FieldProps = { label: string; error?: string };
 
 export const controlClass =
-	"rounded-lg border border-slate bg-white px-3 text-base font-normal aria-invalid:border-accent";
+	"rounded-control border border-slate bg-white px-3 text-base font-normal aria-invalid:border-accent";
 
 export function Field({
 	label,

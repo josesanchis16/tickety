@@ -15,7 +15,7 @@ export type Project = {
 	status: ProjectStatus;
 	visibility: ProjectVisibility;
 	default_rate?: string | null; //Missing unless the user can edit the project.
-	can: { update: boolean; delete: boolean; join: boolean };
+	can: { update: boolean; delete: boolean; join: boolean; archive: boolean };
 	/** Only in the answer for one project. */
 	join_requested?: boolean;
 };
