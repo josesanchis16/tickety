@@ -1,5 +1,9 @@
+const tones = { neutral: "bg-ink-hover", accent: "bg-accent" };
+
+type Props = { name: string; tone?: keyof typeof tones };
+
 /** Initials; the name is always written next to it. */
-export function Avatar({ name }: { name: string }) {
+export function Avatar({ name, tone = "neutral" }: Props) {
 	const initials = name
 		.split(/\s+/)
 		.slice(0, 2)
@@ -9,7 +13,7 @@ export function Avatar({ name }: { name: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink-hover text-xs font-bold text-white"
+			className={`flex size-8 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white ${tones[tone]}`}
 		>
 			{initials}
 		</span>
