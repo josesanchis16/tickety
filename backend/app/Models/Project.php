@@ -6,6 +6,7 @@ use App\Enums\ProjectRole;
 use App\Enums\ProjectStatus;
 use App\Enums\ProjectVisibility;
 use App\Enums\UserRole;
+use Closure;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable(['key', 'name', 'description', 'color', 'starts_on', 'due_on', 'client', 'status', 'visibility', 'default_rate'])]
 class Project extends Model
@@ -45,6 +47,24 @@ class Project extends Model
     public function statuses(): HasMany
     {
         return $this->hasMany(WorkflowStatus::class)->orderBy('position')->orderBy('id');
+    }
+
+    /**
+     * Runs a change to the statuses holding the project's row, so that changes happen
+     * one at a time and the rules they check still hold when they write.
+     *
+     * @template T
+     *
+     * @param  Closure(): T  $change
+     * @return T
+     */
+    public function changeWorkflow(Closure $change): mixed
+    {
+        return DB::transaction(function () use ($change) {
+            static::query()->whereKey($this->id)->lockForUpdate()->first();
+
+            return $change();
+        });
     }
 
     /** Eager load "members" filtered to this user to avoid one query per project in lists. */

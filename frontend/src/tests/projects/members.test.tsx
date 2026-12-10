@@ -1,15 +1,11 @@
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import i18next from "../../i18n";
-import { click, open, type } from "../helpers";
+import { answer, click, open, type } from "../helpers";
 import { fakeApi, readOnly } from "./fakeApi";
-
-let confirm: ReturnType<typeof vi.fn>;
 
 beforeAll(() => i18next.changeLanguage("en"));
 beforeEach(() => {
-	confirm = vi.fn(() => true);
-	vi.stubGlobal("confirm", confirm);
 	vi.stubGlobal("scrollTo", () => {});
 });
 afterEach(() => {
@@ -22,8 +18,9 @@ test("adds, changes and removes members", async () => {
 	open("/projects/1/settings/members");
 	await screen.findByText("Grace");
 
-	type("Email", "alan@x.test");
 	click("button", "Add member");
+	type("Email", "alan@x.test");
+	await answer("Add member", "Add member");
 	await vi.waitFor(() =>
 		expect(calls).toContain("POST /api/v1/projects/1/members"),
 	);
@@ -37,28 +34,29 @@ test("adds, changes and removes members", async () => {
 	const remove = screen.getByRole("button", { name: "Remove" });
 	await vi.waitFor(() => expect(remove).toHaveProperty("disabled", false));
 	fireEvent.click(remove);
+	await answer("Remove member", "Remove");
 	await vi.waitFor(() =>
 		expect(calls).toContain("DELETE /api/v1/projects/1/members/2"),
 	);
 });
 
-test("explains a rejected email and asks before leaving", async () => {
-	confirm.mockReturnValue(false);
+test("explains a rejected email and asks before closing", async () => {
 	fakeApi({ "POST /api/v1/projects/1/members": { status: 422 } });
 	open("/projects/1/settings/members");
 	await screen.findByText("Grace");
 
-	type("Email", "nobody@x.test");
 	click("button", "Add member");
+	type("Email", "nobody@x.test");
+	await answer("Add member", "Add member");
 	expect(await screen.findByText(/No user has this email/)).toBeDefined();
 
-	click("link", "Back");
-	await vi.waitFor(() => expect(confirm).toHaveBeenCalled());
-	expect(window.location.pathname).toBe("/projects/1/settings/members");
+	await answer("Add member", "Cancel");
+	await answer("Unsaved changes", "Cancel");
+	expect(screen.getByDisplayValue("nobody@x.test")).toBeDefined();
 
-	confirm.mockReturnValue(true);
-	click("link", "Back");
-	await vi.waitFor(() => expect(window.location.pathname).toBe("/projects"));
+	await answer("Add member", "Cancel");
+	await answer("Unsaved changes", "Leave");
+	await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
 test("is read only for someone who cannot edit", async () => {

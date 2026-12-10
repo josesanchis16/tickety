@@ -1,14 +1,41 @@
-import { createRoute, redirect } from "@tanstack/react-router";
-import { createElement } from "react";
-import { MembersPage } from "../../views/projects/MembersPage";
-import { ProjectCreatePage } from "../../views/projects/ProjectCreatePage";
-import { ProjectPlaceholderPage } from "../../views/projects/ProjectPlaceholderPage";
-import { ProjectSettingsPage } from "../../views/projects/ProjectSettingsPage";
-import { ProjectsPage } from "../../views/projects/ProjectsPage";
-import { WorkflowPage } from "../../views/projects/WorkflowPage";
+import {
+	createRoute,
+	lazyRouteComponent,
+	redirect,
+} from "@tanstack/react-router";
 import { paths } from "../paths";
 import { validatePage } from "./pagination";
 import { root } from "./root";
+
+// Each screen is its own chunk, downloaded when it is first opened.
+const MembersPage = lazyRouteComponent(
+	() => import("../../views/projects/MembersPage"),
+	"MembersPage",
+);
+const ProjectCreatePage = lazyRouteComponent(
+	() => import("../../views/projects/ProjectCreatePage"),
+	"ProjectCreatePage",
+);
+const ProjectPlaceholderPage = lazyRouteComponent(
+	() => import("../../views/projects/ProjectPlaceholderPage"),
+	"ProjectPlaceholderPage",
+);
+const SettingsPlaceholderPage = lazyRouteComponent(
+	() => import("../../views/projects/ProjectPlaceholderPage"),
+	"SettingsPlaceholderPage",
+);
+const ProjectSettingsPage = lazyRouteComponent(
+	() => import("../../views/projects/ProjectSettingsPage"),
+	"ProjectSettingsPage",
+);
+const ProjectsPage = lazyRouteComponent(
+	() => import("../../views/projects/ProjectsPage"),
+	"ProjectsPage",
+);
+const WorkflowPage = lazyRouteComponent(
+	() => import("../../views/projects/WorkflowPage"),
+	"WorkflowPage",
+);
 
 const projects = createRoute({
 	getParentRoute: () => root,
@@ -36,12 +63,10 @@ const project = createRoute({
 	},
 });
 
-const placeholder = <Path extends string>(path: Path, settings = false) =>
-	createRoute({
-		getParentRoute: () => root,
-		path,
-		component: () => createElement(ProjectPlaceholderPage, { settings }),
-	});
+const placeholder = <Path extends string>(
+	path: Path,
+	component = ProjectPlaceholderPage,
+) => createRoute({ getParentRoute: () => root, path, component });
 
 const projectSettings = createRoute({
 	getParentRoute: () => root,
@@ -73,5 +98,5 @@ export const projectRoutes = [
 	projectSettings,
 	projectMembers,
 	projectWorkflow,
-	placeholder(paths.projectLabels, true),
+	placeholder(paths.projectLabels, SettingsPlaceholderPage),
 ] as const;
