@@ -20,19 +20,20 @@ class ProjectMemberController extends Controller
 {
     public function index(Request $request, Project $project): AnonymousResourceCollection
     {
+        Gate::authorize('view', $project);
+
         // Loaded once here, so the resource does not query the caller's role for every row.
         $project->load(['members' => fn ($members) => $members->whereKey($request->user()->id)]);
 
-        Gate::authorize('view', $project);
+        $members = $project->members()->orderBy('name')->orderBy('users.id')->paginate();
 
-        return ProjectMemberResource::collection(
-            $project->members()->orderBy('name')->orderBy('users.id')->paginate(),
-        );
+        return ProjectMemberResource::collection($members);
     }
 
     public function store(StoreProjectMemberRequest $request, Project $project, AddProjectMember $add): JsonResponse
     {
-        $member = $add->handle($project, $request->validated('email'), $request->validated('role'));
+        $input = $request->validated();
+        $member = $add->handle($project, $input['email'], $input['role']);
 
         // The user already existed, so the resource would not answer 201 by itself.
         return (new ProjectMemberResource($member))->response()->setStatusCode(201);
@@ -40,7 +41,10 @@ class ProjectMemberController extends Controller
 
     public function update(UpdateProjectMemberRequest $request, Project $project, User $member, UpdateProjectMember $update): ProjectMemberResource
     {
-        return new ProjectMemberResource($update->handle($project, $member, $request->validated('role')));
+        $input = $request->validated();
+        $projectMember = $update->handle($project, $member, $input['role']);
+
+        return new ProjectMemberResource($projectMember);
     }
 
     public function destroy(Project $project, User $member, RemoveProjectMember $remove): Response

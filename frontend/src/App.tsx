@@ -2,10 +2,10 @@ import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LoginPage } from "./features/auth/LoginPage";
-import { userKey, useUser } from "./features/auth/useAuth";
-import { createQueryClient } from "./queryClient";
-import { createAppRouter } from "./router";
+import { createAppRouter } from "./constants/routes";
+import { userKey, useUser } from "./features/auth/hooks/useAuth";
+import { createQueryClient } from "./lib/queryClient";
+import { LoginPage } from "./views/auth/LoginPage";
 
 /** The sign-in screen replaces the router, so the URL survives signing in. */
 function Session() {

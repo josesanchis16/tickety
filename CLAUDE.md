@@ -49,9 +49,10 @@ CI (`.github/workflows/ci.yml`, on PRs to `main` and on pushes to it) builds the
 Full rationale in `docs/adr/0003-convenciones-de-codigo.md`. `scripts/check-line-limit.sh` enforces the line limit in CI and in a Claude Code hook.
 
 - Frontend files have a hard limit of 200 lines (aim for 150). The backend has no limit.
-- Before creating a view or component, look for one to reuse. Generic components go in `components/ui/`, domain ones in `features/<domain>/`. Define design tokens once (`frontend/src/styles/index.css`).
-- Every screen has breadcrumbs (`PageHeader`). Secondary screens also set `backTo` and call `useDirtyForm`; `AdminLayout` asks before unsaved changes are lost.
-- UI text is never hard-coded: add the key to both `frontend/src/i18n/locales/en` and `es`.
+- Before creating a view or component, look for one to reuse. Generic components go in `components/ui/`. Define design tokens once (`frontend/src/styles/index.css`).
+- `frontend/src` layout: screens in `views/<domain>/`; their domain pieces in `features/<domain>/{components,api,hooks}/`; entity types in `types/`, closed sets of values are TypeScript `enum`s in `constants/enums/`, named like the PHP ones; constants in folders under `constants/` (`enums/`, `navigation/`, `paths/`, `routes/` with one file per domain); never write a screen URL by hand, use `paths`; no loose files; tests in `tests/<domain>/`. Centralise what is shared.
+- Every screen renders through `PageLayout`, which gives it breadcrumbs. Secondary screens also set `backTo` and call `useDirtyForm`; `AdminLayout` asks before unsaved changes are lost.
+- UI text is never hard-coded: add the key to both `frontend/src/i18n/locales/en` and `es`. Keys are type-checked (`types/i18next.d.ts`), so type a variable that holds one by its literals, not as `string`.
 - Backend layers: thin controllers; Form Requests for validation and authorization; one Action per use case; Services only for logic shared by several Actions or for external integrations; Policies for permissions; API Resources for output. No repository layer over Eloquent.
 
 ## Architecture
