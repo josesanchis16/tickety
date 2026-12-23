@@ -34,16 +34,18 @@ class ProjectPermissionTest extends TestCase
         'edit status' => ['PATCH', '/api/v1/projects/{project}/statuses/{status}'],
         'delete status' => ['DELETE', '/api/v1/projects/{project}/statuses/{status}'],
         'order statuses' => ['PUT', '/api/v1/projects/{project}/statuses/order'],
+        'create task' => ['POST', '/api/v1/projects/{project}/tasks'],
+        'list tasks' => ['GET', '/api/v1/projects/{project}/tasks'],
     ];
 
     /** Expected status per caller, in the order of ENDPOINTS. */
     private const MATRIX = [
-        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200, 201, 200, 204, 204],
-        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200, 201, 200, 204, 204],
-        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200, 403, 403, 403, 403],
-        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200, 403, 403, 403, 403],
-        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403, 200, 403, 403, 403, 403],
-        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404],
+        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200, 201, 200, 204, 204, 201, 200],
+        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200, 201, 200, 204, 204, 201, 200],
+        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200, 403, 403, 403, 403, 201, 200],
+        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200, 403, 403, 403, 403, 403, 200],
+        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403, 200, 403, 403, 403, 403, 403, 200],
+        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404],
     ];
 
     #[DataProvider('cells')]
@@ -69,6 +71,7 @@ class ProjectPermissionTest extends TestCase
             ->json($method, strtr($path, ['{project}' => $project->id, '{member}' => $member->id, '{request}' => $joinRequest->id, '{status}' => $statuses[0]->id]), [
                 'key' => 'NEW',
                 'name' => 'New',
+                'title' => 'New',
                 'email' => User::factory()->create()->email,
                 'role' => 'viewer',
                 'color' => '#123456',

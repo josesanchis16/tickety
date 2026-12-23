@@ -6,6 +6,7 @@ use App\Models\Project;
 use App\Models\User;
 use App\Models\Workspace;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -53,6 +54,8 @@ class WorkflowStatusTest extends TestCase
         $project = Project::factory()->create();
         $migration = require database_path('migrations/2026_12_10_000002_create_workflow_statuses_table.php');
 
+        // tasks references workflow_statuses, so it has to go first.
+        Schema::drop('tasks');
         $migration->down();
         $migration->up();
 
