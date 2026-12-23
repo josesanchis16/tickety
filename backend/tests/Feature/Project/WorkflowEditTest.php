@@ -3,6 +3,7 @@
 namespace Tests\Feature\Project;
 
 use App\Actions\Project\CreateProject;
+use App\Actions\Task\CreateTask;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -68,6 +69,20 @@ class WorkflowEditTest extends TestCase
         $this->patchJson($this->url("/$done"), ['category' => 'todo'])->assertJsonValidationErrorFor('category');
         $this->deleteJson($this->url('/'.$this->id('In review')))->assertNoContent();
         $this->deleteJson($this->url('/'.$this->id('In progress')))->assertConflict();
+    }
+
+    public function test_a_status_with_tasks_is_not_deleted(): void
+    {
+        // New tasks go to the first status. Its category has another one, so only the task blocks it.
+        $task = app(CreateTask::class)->handle($this->project, User::factory()->create(), 'Blocks it');
+        $backlog = $this->url("/{$task->status_id}");
+
+        $this->deleteJson($backlog)->assertConflict();
+        $this->assertContains('Backlog', $this->names());
+
+        $task->delete();
+        $this->deleteJson($backlog)->assertNoContent();
+        $this->assertNotContains('Backlog', $this->names());
     }
 
     public function test_the_statuses_are_reordered(): void

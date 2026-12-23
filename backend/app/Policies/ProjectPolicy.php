@@ -63,6 +63,20 @@ class ProjectPolicy
         return $user->role === UserRole::Admin ? Response::allow() : $this->deny($user, $project);
     }
 
+    public function createTask(User $user, Project $project): Response
+    {
+        $allowed = $user->role === UserRole::Admin
+        || in_array($project->roleOf($user), [ProjectRole::Manager, ProjectRole::Member], true);
+
+        if (! $allowed) {
+            return $this->deny($user, $project);
+        }
+
+        return $project->status === ProjectStatus::Archived
+        ? Response::deny('The project is archived.')
+        : Response::allow();
+    }
+
     private function canSee(User $user, Project $project): bool
     {
         return $user->role === UserRole::Admin

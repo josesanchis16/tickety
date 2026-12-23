@@ -67,6 +67,14 @@ class Project extends Model
         });
     }
 
+    /**
+     * @return HasMany<Task, $this>
+     */
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(Task::class);
+    }
+
     /** Eager load "members" filtered to this user to avoid one query per project in lists. */
     public function roleOf(User $user): ?ProjectRole
     {
