@@ -141,6 +141,7 @@
 		"deleteWarning": "No se puede deshacer.",
 		"taken": "El proyecto ya tiene un estado con este nombre.",
 		"lastOfCategory": "Cada categoría necesita al menos un estado.",
+		"cannotDelete": "Este estado tiene tareas o es el único de su categoría.",
 		"dragHint": "Arrastra para reordenar.",
 		"fields": {
 			"name": "Nombre",

@@ -141,6 +141,7 @@
 		"deleteWarning": "This cannot be undone.",
 		"taken": "The project already has a status with this name.",
 		"lastOfCategory": "Every category needs at least one status.",
+		"cannotDelete": "This status has tasks or is the only one in its category.",
 		"dragHint": "Drag to reorder.",
 		"fields": {
 			"name": "Name",

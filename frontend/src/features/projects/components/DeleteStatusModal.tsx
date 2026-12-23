@@ -23,7 +23,7 @@ export function DeleteStatusModal({ projectId, status, onClose }: Props) {
 			onClose();
 		},
 	});
-	const isLast =
+	const isBlocked =
 		remove.error instanceof ApiError && remove.error.status === 409;
 
 	return (
@@ -35,7 +35,7 @@ export function DeleteStatusModal({ projectId, status, onClose }: Props) {
 				<p>{t("workflow.deleteWarning")}</p>
 				{remove.error && (
 					<p role="alert" className="text-accent">
-						{t(isLast ? "workflow.lastOfCategory" : errorKey(remove.error))}
+						{t(isBlocked ? "workflow.cannotDelete" : errorKey(remove.error))}
 					</p>
 				)}
 				<div className="flex justify-end gap-2">

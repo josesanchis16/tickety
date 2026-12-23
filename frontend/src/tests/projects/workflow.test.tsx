@@ -52,14 +52,14 @@ test("asks before closing a modal with unsaved changes", async () => {
 	await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
-test("explains why the last status of a category stays", async () => {
+test("explains why a status cannot be deleted", async () => {
 	fakeApi({ [`DELETE ${url}/5`]: { status: 409 } });
 	await openWorkflow();
 
 	click("button", "Delete Done");
 	click("button", "Delete status");
 
-	expect(await screen.findByText(/at least one status/)).toBeDefined();
+	expect(await screen.findByText(/has tasks or is the only one/)).toBeDefined();
 });
 
 test("reorders with the keyboard", async () => {

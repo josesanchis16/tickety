@@ -8,17 +8,23 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class DeleteStatus
 {
-    /** @throws ConflictHttpException When it is the only status of its category. */
+    /**
+     * @throws ConflictHttpException When it has tasks or is the only status of its category.
+     */
     public function handle(Project $project, WorkflowStatus $status): void
     {
-        $project->changeWorkflow(function () use ($status) {
+        $project->changeWorkflow(function () use ($project, $status) {
             $status->refresh();
 
             if ($status->isLastOfItsCategory()) {
                 throw new ConflictHttpException('Every category needs at least one status.');
             }
 
-            // Once tasks exist they must be moved to another status first (TKY-WFL-02).
+            // Moving them to another status is still to come (TKY-WFL-02)
+            if ($project->tasks()->where('status_id', $status->id)->exists()) {
+                throw new ConflictHttpException('A status with tasks cannot be deleted.');
+            }
+
             $status->delete();
         });
     }
