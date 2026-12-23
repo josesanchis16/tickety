@@ -4,6 +4,7 @@ import { Avatar } from "../../../components/ui/Avatar";
 import { Button } from "../../../components/ui/Button";
 import { controlClass } from "../../../components/ui/Field";
 import type { ProjectRole } from "../../../constants/enums/member";
+import { confirm } from "../../../lib/confirm";
 import type { Member } from "../../../types/member";
 import { errorKey } from "../api/errorKey";
 import { changeMember, removeMember } from "../api/members";
@@ -60,9 +61,13 @@ export function MemberRow({ projectId, member, canEdit }: Props) {
 					<Button
 						variant="secondary"
 						disabled={pending}
-						onClick={() => {
-							const message = t("members.confirmRemove", { name: member.name });
-							if (window.confirm(message)) remove.mutate();
+						onClick={async () => {
+							const accepted = await confirm({
+								title: t("members.removeTitle"),
+								message: t("members.confirmRemove", { name: member.name }),
+								action: t("members.remove"),
+							});
+							if (accepted) remove.mutate();
 						}}
 					>
 						{t("members.remove")}

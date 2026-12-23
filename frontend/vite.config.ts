@@ -10,5 +10,5 @@ export default defineConfig({
 		apply: "serve",
 	},
 	plugins: [react(), tailwindcss()],
-	test: { environment: "jsdom" },
+	test: { environment: "jsdom", setupFiles: "./src/tests/setup/index.ts" },
 });

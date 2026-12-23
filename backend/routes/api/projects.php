@@ -18,9 +18,13 @@ Route::prefix('v1')->middleware('auth:sanctum')->group(function () {
         ->whereNumber('project')
         ->name('projects.unarchive');
 
-    Route::get('projects/{project}/statuses', [WorkflowStatusController::class, 'index'])
+    Route::put('projects/{project}/statuses/order', [WorkflowStatusController::class, 'reorder'])
         ->whereNumber('project')
-        ->name('projects.statuses.index');
+        ->name('projects.statuses.reorder');
+    Route::apiResource('projects.statuses', WorkflowStatusController::class)
+        ->except('show')
+        ->scoped()
+        ->whereNumber(['project', 'status']);
 
     // scoped(): {member} is looked up among the project's members, so anyone else is a 404.
     Route::apiResource('projects.members', ProjectMemberController::class)

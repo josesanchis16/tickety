@@ -24,6 +24,9 @@
 	--color-progress-ink: #8a240f;
 	--color-done: #def0e5;
 	--color-done-ink: #1f5c3a;
+	/* Confirmations inside a list. */
+	--color-warning: #fff6dd;
+	--color-warning-line: #e8c96a;
 	/* Cards that hold a destructive action. */
 	--color-danger-line: #e5b4ac;
 	--radius-card: 14px;

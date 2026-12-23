@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ActionCard } from "../../../components/ui/ActionCard";
 import { Button } from "../../../components/ui/Button";
 import { ProjectStatus } from "../../../constants/enums/project";
-import { useUnsavedChanges } from "../../../lib/unsavedChanges";
+import { confirm, confirmDiscard } from "../../../lib/confirm";
 import type { Project } from "../../../types/project";
 import { errorKey } from "../api/errorKey";
 import { archiveProject, unarchiveProject } from "../api/projects";
@@ -19,11 +19,15 @@ export function ArchiveCard({ project }: { project: Project }) {
 	});
 	const action = archived ? "unarchive" : "archive";
 
-	function confirm() {
+	async function ask() {
 		// Archiving reloads the form, so unsaved changes would be lost.
-		const { isDirty } = useUnsavedChanges.getState();
-		if (isDirty && !window.confirm(t("layout.unsaved"))) return;
-		if (window.confirm(t(`archive.${action}.confirm`))) toggle.mutate();
+		if (!(await confirmDiscard())) return;
+		const accepted = await confirm({
+			title: t(`archive.${action}.title`),
+			message: t(`archive.${action}.confirm`),
+			action: t(`archive.${action}.button`),
+		});
+		if (accepted) toggle.mutate();
 	}
 
 	return (
@@ -31,7 +35,7 @@ export function ArchiveCard({ project }: { project: Project }) {
 			title={t(`archive.${action}.title`)}
 			description={t(`archive.${action}.description`)}
 		>
-			<Button variant="secondary" disabled={toggle.isPending} onClick={confirm}>
+			<Button variant="secondary" disabled={toggle.isPending} onClick={ask}>
 				{t(`archive.${action}.button`)}
 			</Button>
 			{toggle.error && (

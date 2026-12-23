@@ -6,3 +6,5 @@ export type WorkflowStatus = {
 	color: string;
 	category: StatusCategory;
 };
+
+export type StatusValues = Omit<WorkflowStatus, "id">;

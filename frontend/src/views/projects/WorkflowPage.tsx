@@ -17,11 +17,17 @@ export function WorkflowPage() {
 
 	return (
 		<ProjectLayout settings>
-			{() => (
+			{(project) => (
 				<>
 					<h2 className="text-[28px] font-bold">{t("tabs.workflow")}</h2>
 					{error && <p role="alert">{t(errorKey(error))}</p>}
-					{data && <StatusList statuses={data} />}
+					{data && (
+						<StatusList
+							projectId={projectId}
+							statuses={data}
+							canEdit={project.can.update}
+						/>
+					)}
 				</>
 			)}
 		</ProjectLayout>

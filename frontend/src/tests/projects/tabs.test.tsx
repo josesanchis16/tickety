@@ -1,7 +1,7 @@
 import { cleanup, screen } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import i18next from "../../i18n";
-import { click, open } from "../helpers";
+import { answer, click, open } from "../helpers";
 import { fakeApi, readOnly } from "./fakeApi";
 
 const current = () =>
@@ -11,7 +11,6 @@ const current = () =>
 
 beforeAll(() => i18next.changeLanguage("en"));
 beforeEach(() => {
-	vi.stubGlobal("confirm", () => true);
 	vi.stubGlobal("scrollTo", () => {});
 });
 afterEach(() => {
@@ -51,6 +50,7 @@ test("archives a project", async () => {
 	await screen.findByDisplayValue("Website");
 
 	click("button", "Archive");
+	await answer("Archive project", "Archive");
 
 	await vi.waitFor(() =>
 		expect(calls).toContain("POST /api/v1/projects/1/archive"),
@@ -73,6 +73,7 @@ test("shows an archived project as read only and restores it", async () => {
 
 	expect(screen.queryByRole("button", { name: "Save changes" })).toBeNull();
 	click("button", "Restore");
+	await answer("Restore project", "Restore");
 
 	await vi.waitFor(() =>
 		expect(calls).toContain("DELETE /api/v1/projects/1/archive"),

@@ -30,16 +30,20 @@ class ProjectPermissionTest extends TestCase
         'approve request' => ['POST', '/api/v1/projects/{project}/join-requests/{request}/approve'],
         'reject request' => ['DELETE', '/api/v1/projects/{project}/join-requests/{request}'],
         'list statuses' => ['GET', '/api/v1/projects/{project}/statuses'],
+        'add status' => ['POST', '/api/v1/projects/{project}/statuses'],
+        'edit status' => ['PATCH', '/api/v1/projects/{project}/statuses/{status}'],
+        'delete status' => ['DELETE', '/api/v1/projects/{project}/statuses/{status}'],
+        'order statuses' => ['PUT', '/api/v1/projects/{project}/statuses/order'],
     ];
 
     /** Expected status per caller, in the order of ENDPOINTS. */
     private const MATRIX = [
-        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200],
-        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200],
-        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200],
-        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200],
-        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403, 200],
-        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404],
+        'admin' => [200, 200, 201, 200, 204, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200, 201, 200, 204, 204],
+        'manager' => [200, 200, 403, 200, 403, 201, 200, 204, 200, 200, 403, 200, 204, 204, 200, 201, 200, 204, 204],
+        'member' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200, 403, 403, 403, 403],
+        'viewer' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 403, 200, 403, 403, 403, 403],
+        'outsider, internal' => [200, 200, 403, 403, 403, 403, 403, 403, 403, 403, 201, 403, 403, 403, 200, 403, 403, 403, 403],
+        'outsider, private' => [404, 404, 403, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404],
     ];
 
     #[DataProvider('cells')]
@@ -55,14 +59,21 @@ class ProjectPermissionTest extends TestCase
         }
 
         $joinRequest = $project->joinRequests()->create(['user_id' => User::factory()->create()->id]);
+        // Two of the same category, so one of them may be deleted.
+        $statuses = collect([0, 1])->map(fn (int $position) => $project->statuses()->create(
+            ['name' => "Status $position", 'color' => '#000000', 'category' => 'todo', 'position' => $position],
+        ));
         [$method, $path] = self::ENDPOINTS[$endpoint];
 
         $this->actingAs($user)
-            ->json($method, strtr($path, ['{project}' => $project->id, '{member}' => $member->id, '{request}' => $joinRequest->id]), [
+            ->json($method, strtr($path, ['{project}' => $project->id, '{member}' => $member->id, '{request}' => $joinRequest->id, '{status}' => $statuses[0]->id]), [
                 'key' => 'NEW',
                 'name' => 'New',
                 'email' => User::factory()->create()->email,
                 'role' => 'viewer',
+                'color' => '#123456',
+                'category' => 'todo',
+                'ids' => $statuses->pluck('id')->reverse()->values()->all(),
             ])
             ->assertStatus($status);
     }
@@ -82,7 +93,7 @@ class ProjectPermissionTest extends TestCase
     {
         $project = Project::factory()->create();
 
-        $this->json($method, strtr($path, ['{project}' => $project->id, '{member}' => 1, '{request}' => 1]))->assertUnauthorized();
+        $this->json($method, strtr($path, ['{project}' => $project->id, '{member}' => 1, '{request}' => 1, '{status}' => 1]))->assertUnauthorized();
     }
 
     /** @return array<string, array{string, string}> */

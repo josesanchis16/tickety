@@ -34,6 +34,11 @@ export const joinable = {
 	},
 };
 
+const workflow = [
+	{ id: 4, name: "In review", color: "#2f6db5", category: "in_progress" },
+	{ id: 5, name: "Done", color: "#2f8f5b", category: "done" },
+];
+
 type Answer = { status: number; body?: object };
 
 /** Signed in, one project; `answers` overrides one "METHOD url" call. */
@@ -52,7 +57,7 @@ export function fakeApi(answers: Record<string, Answer> = {}) {
 		if (url === "/api/auth/me") {
 			return Response.json({ data: { id: 1, name: "Ada", role: "admin" } });
 		}
-		if (call === "GET /api/v1/projects?page=1") {
+		if (call.startsWith("GET /api/v1/projects?page=1")) {
 			const meta = { current_page: 1, last_page: 2, total: 1 };
 			return Response.json({ data: [web], meta });
 		}
@@ -68,8 +73,7 @@ export function fakeApi(answers: Record<string, Answer> = {}) {
 			return Response.json({ data: [alan], meta });
 		}
 		if (call === "GET /api/v1/projects/1/statuses") {
-			const review = { id: 4, name: "In review", color: "#2f6db5" };
-			return Response.json({ data: [{ ...review, category: "in_progress" }] });
+			return Response.json({ data: workflow });
 		}
 		return new Response(null, { status: 204 });
 	});
