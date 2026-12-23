@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import logo from "../../assets/logo.svg";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
+import { Images } from "../../constants/images";
 import { getUser, login } from "../../features/auth/api/auth";
 import { ApiError } from "../../lib/api";
 import type { User } from "../../types/user";
@@ -43,7 +44,7 @@ export function LoginPage({
 		<div className="flex min-h-screen bg-surface text-ink">
 			<div className="hidden flex-1 flex-col justify-between gap-10 bg-ink p-14 text-surface lg:flex">
 				<p className="flex items-center gap-3 text-3xl font-bold">
-					<img src="/favicon.svg" alt="" className="size-10" />
+					<img src={Images.logo} alt="" className="size-10" />
 					Tickety
 				</p>
 				<div className="flex max-w-md flex-col gap-5">
