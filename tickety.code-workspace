@@ -124,6 +124,9 @@
     "editor.mouseWheelZoom": true,
     "editor.formatOnPaste": true,
     "editor.autoIndentOnPaste": true,
+    "Laravel.basePath": "backend",
+    "Laravel.phpEnvironment": "docker",
+    "Laravel.phpCommand": ["docker", "compose", "exec", "-T", "app", "php"]
   },
   "extensions": {
     "recommendations": [
